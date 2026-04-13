@@ -1,0 +1,327 @@
+import { Meta, Canvas, Controls, Unstyled } from '@storybook/blocks'
+import * as ButtonStories from './Button.stories'
+import { Button } from './Button'
+
+<Meta of={ButtonStories} />
+
+<Unstyled>
+
+<div className="border-b border-[#e5e7eb] pb-[24px] mb-[32px]">
+  <span className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif]">Component</span>
+  <h1 className="text-[32px] font-bold leading-tight text-[#111827] font-['Poppins',sans-serif] mb-[8px]">Button</h1>
+  <p className="text-[16px] text-[#6b7280] leading-[1.6] max-w-[640px] font-['Poppins',sans-serif]">
+    The primary interactive element for triggering actions. Comes in four visual variants, three sizes, an optional destructive palette, and leading / trailing icon slots.
+  </p>
+</div>
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">Playground</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[16px]">
+    Use the controls below to explore every prop combination in real time.
+  </p>
+</div>
+
+</Unstyled>
+
+<Canvas of={ButtonStories.Default} sourceState="hidden" />
+<Controls of={ButtonStories.Default} />
+
+<Unstyled>
+
+{/* ── Overview ── */}
+
+<div className="mb-[48px] mt-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Overview</h2>
+  <div className="grid grid-cols-3 gap-[12px]">
+    {[
+      { label: 'Variants', value: 'Primary · Outline · Ghost · Tonal' },
+      { label: 'Sizes', value: 'Small (32 px) · Medium (44 px) · Large (56 px)' },
+      { label: 'Modifiers', value: 'Destructive · Disabled · Left icon · Right icon · Full width' },
+    ].map(({ label, value }) => (
+      <div key={label} className="bg-[#f9fafb] rounded-[8px] p-[16px] border border-[#e5e7eb]">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif] mb-[4px]">{label}</p>
+        <p className="text-[13px] text-[#374151] font-['Poppins',sans-serif] leading-[1.5]">{value}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── When to Use ── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">When to Use</h2>
+  <div className="grid grid-cols-2 gap-[16px]">
+    <div>
+      <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[12px]">By variant</p>
+      <div className="flex flex-col gap-[12px]">
+        {[
+          { label: 'Primary', bg: '#354d97', text: '#ffffff', desc: 'The highest-emphasis action on a screen. Use once per view — e.g. Save, Confirm, Submit.' },
+          { label: 'Outline', bg: '#ffffff', text: '#354d97', border: '#354d97', desc: 'Secondary action alongside a Primary. Use for Cancel, Go back, or alternative paths.' },
+          { label: 'Ghost', bg: 'transparent', text: '#354d97', border: 'transparent', desc: 'Low-emphasis inline action. Use in toolbars, card footers, or table rows where visual weight must be minimised.' },
+          { label: 'Tonal', bg: '#d6dcf0', text: '#1f3070', desc: 'Medium-emphasis action with a soft brand tint. Use when Primary is too strong but Outline feels too weak.' },
+        ].map(({ label, bg, text, border, desc }) => (
+          <div key={label} className="flex gap-[10px] items-start">
+            <span style={{ backgroundColor: bg, color: text, border: border ? `1px solid ${border}` : undefined, fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 11, padding: '2px 10px', borderRadius: 6, whiteSpace: 'nowrap', lineHeight: 1.67, flexShrink: 0 }}>{label}</span>
+            <p className="text-[13px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div>
+      <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[12px]">By modifier</p>
+      <div className="flex flex-col gap-[10px]">
+        {[
+          { label: 'Destructive', bg: '#fee2e2', text: '#991b1b', desc: 'Irreversible or dangerous actions — Delete, Remove, Revoke. Use sparingly.' },
+          { label: 'Small', bg: '#f3f4f6', text: '#374151', desc: 'Compact rows, dialogs with limited space, or inline actions in text.' },
+          { label: 'Large', bg: '#f3f4f6', text: '#374151', desc: 'Hero sections, onboarding screens, and touch-first mobile contexts.' },
+          { label: 'Full width', bg: '#f3f4f6', text: '#374151', desc: 'Mobile sheets, card footers, or forms where the button spans the full container.' },
+        ].map(({ label, bg, text, desc }) => (
+          <div key={label} className="flex gap-[10px] items-start">
+            <span style={{ backgroundColor: bg, color: text, fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 11, padding: '2px 10px', borderRadius: 6, whiteSpace: 'nowrap', lineHeight: 1.67, flexShrink: 0 }}>{label}</span>
+            <p className="text-[13px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+{/* ── Do's and Don'ts ── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Do's and Don'ts</h2>
+  <div className="flex flex-col gap-[32px]">
+
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — one Primary per view</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px] flex gap-[8px] items-center">
+          <Button variant="primary" size="medium" label="Save changes" showLeftIcon={false} showRightIcon={false} />
+          <Button variant="outline" size="medium" label="Cancel" showLeftIcon={false} showRightIcon={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">A single Primary focuses the user on the most important action. The secondary path uses Outline.</p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — stack multiple Primaries</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px] flex gap-[8px] items-center flex-wrap">
+          <Button variant="primary" size="medium" label="Save" showLeftIcon={false} showRightIcon={false} />
+          <Button variant="primary" size="medium" label="Publish" showLeftIcon={false} showRightIcon={false} />
+          <Button variant="primary" size="medium" label="Archive" showLeftIcon={false} showRightIcon={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">Multiple Primaries compete for attention and leave users unsure which action to take.</p>
+      </div>
+    </div>
+
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — use Destructive for dangerous actions</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px] flex gap-[8px] items-center">
+          <Button variant="primary" destructive size="medium" label="Delete account" showLeftIcon={false} showRightIcon={false} />
+          <Button variant="outline" size="medium" label="Cancel" showLeftIcon={false} showRightIcon={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">The red palette signals irreversibility, giving users a moment to reconsider before proceeding.</p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — use Primary for destructive actions</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px] flex gap-[8px] items-center">
+          <Button variant="primary" size="medium" label="Delete account" showLeftIcon={false} showRightIcon={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">Blue Primary does not signal danger — users may confirm a destructive action without realising it.</p>
+      </div>
+    </div>
+
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — keep labels short and action-oriented</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px] flex gap-[8px] items-center">
+          <Button variant="primary" size="medium" label="Save" showLeftIcon={false} showRightIcon={false} />
+          <Button variant="primary" size="medium" label="Submit" showLeftIcon={false} showRightIcon={false} />
+          <Button variant="outline" size="medium" label="Cancel" showLeftIcon={false} showRightIcon={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">A single verb communicates the outcome clearly without wrapping or stretching the button.</p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — write paragraph-length labels</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px] flex items-center">
+          <Button variant="primary" size="medium" label="Click here to save all your changes" showLeftIcon={false} showRightIcon={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">Long labels break the pill shape and make the button harder to scan in a busy UI.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{/* ── Anatomy ── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Anatomy</h2>
+  <div className="bg-[#f8fafc] rounded-[12px] p-[32px] mb-[24px] flex justify-center">
+    <svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" className="w-full" style={{ maxWidth: '340px', display: 'block', overflow: 'visible' }}>
+
+      {/* Large primary button with both icons */}
+      <foreignObject x="30" y="37" width="240" height="56">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <Button variant="primary" size="large" label="Button" showLeftIcon showRightIcon />
+        </div>
+      </foreignObject>
+
+      {/* ─ Callout 1: Leading icon — above left icon */}
+      <line x1="68" y1="37" x2="68" y2="26" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="68" cy="37" r="3" fill="#64748b"/>
+      <circle cx="68" cy="15" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="68" y="19" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>1</text>
+
+      {/* ─ Callout 2: Label — above label center */}
+      <line x1="150" y1="37" x2="150" y2="26" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="150" cy="37" r="3" fill="#64748b"/>
+      <circle cx="150" cy="15" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="150" y="19" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>2</text>
+
+      {/* ─ Callout 3: Trailing icon — above right icon */}
+      <line x1="228" y1="37" x2="228" y2="26" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="228" cy="37" r="3" fill="#64748b"/>
+      <circle cx="228" cy="15" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="228" y="19" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>3</text>
+
+      {/* ─ Callout 4: Background / radius — below center */}
+      <line x1="150" y1="93" x2="150" y2="104" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="150" cy="93" r="3" fill="#64748b"/>
+      <circle cx="150" cy="115" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="150" y="119" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>4</text>
+
+    </svg>
+  </div>
+
+  <div>
+    {[
+      {
+        n: '1',
+        name: 'Leading icon',
+        specs: [
+          '24 × 24 px inline SVG at all sizes',
+          'Colour inherits from the button text (currentColor)',
+          'Shown when showLeftIcon is true; accepts any ReactNode via the iconLeft prop',
+        ],
+      },
+      {
+        n: '2',
+        name: 'Label',
+        specs: [
+          'Poppins Bold — 14 / 16 / 18 px for Small / Medium / Large',
+          'Line-height: 1.43 / 1.5 / 1.33 matching the Button/Button Small / Default / Large type styles',
+          'Always a single line (white-space: nowrap); keep labels short and action-oriented',
+        ],
+      },
+      {
+        n: '3',
+        name: 'Trailing icon',
+        specs: [
+          '24 × 24 px inline SVG at all sizes',
+          'Colour inherits from the button text (currentColor)',
+          'Shown when showRightIcon is true; accepts any ReactNode via the iconRight prop',
+        ],
+      },
+      {
+        n: '4',
+        name: 'Background fill and radius',
+        specs: [
+          'Small / Medium: border-radius 8 px (radius/md). Large: 12 px (radius/lg)',
+          'Primary: #354d97 → hover #32498f → pressed #2f4486',
+          'Tonal: #d6dcf0 → hover #c0c9e8 → pressed #a8b3dc',
+          'Outline: transparent fill, 1 px solid border. Ghost: no fill, no border',
+          'Disabled: #ebebeb fill (filled) or #b3b3b3 border (outline) regardless of variant',
+        ],
+      },
+    ].map(({ n, name, specs }) => (
+      <div key={n} className="flex gap-[14px] py-[12px] border-b border-[#e5e7eb] last:border-0">
+        <span style={{ flexShrink: 0, width: 22, height: 22, borderRadius: '50%', backgroundColor: 'white', border: '1.5px solid #94a3b8', color: '#334155', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 1, fontFamily: 'Roboto, sans-serif' }}>{n}</span>
+        <div>
+          <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[2px]">{name}</p>
+          <ul className="list-none m-0 p-0 flex flex-col gap-[2px]">
+            {specs.map((s, i) => (
+              <li key={i} className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">— {s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── Accessibility ── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Accessibility Guidelines</h2>
+  <div className="grid grid-cols-2 gap-[12px]">
+    {[
+      {
+        icon: '🔲',
+        title: 'Focus visible ring',
+        body: 'All buttons display a 2 px #354d97 outline with 2 px offset on keyboard focus (focus-visible). The ring only appears for keyboard navigation — mouse clicks do not show it.',
+        badge: 'WCAG 2.4.7',
+      },
+      {
+        icon: '🎯',
+        title: 'Touch target size',
+        body: 'Small (32 px visual) is wrapped in a 44 px touch-target container. Medium fills 44 px. Large fills 56 px. All meet the AAA 44 × 44 px minimum for interactive elements.',
+        badge: 'WCAG 2.5.5 AAA',
+      },
+      {
+        icon: '🎨',
+        title: 'Colour independence',
+        body: 'Variant meaning is communicated by shape (filled vs bordered vs borderless) in addition to colour. Destructive actions use both a red palette AND a distinct label (e.g. "Delete") — meaning is never colour-only.',
+        badge: 'WCAG 1.4.1',
+      },
+      {
+        icon: '📐',
+        title: 'Colour contrast',
+        body: 'Primary white on #354d97 ≈ 7.5:1 (AAA). Outline / Ghost #354d97 on white ≈ 7.5:1 (AAA). Tonal #1f3070 on #d6dcf0 ≈ 7.1:1 (AAA). Destructive primary white on #ef4444 ≈ 4.5:1 (AA). Disabled #b3b3b3 on #ebebeb is intentionally below AA to signal non-interactivity.',
+        badge: 'WCAG 1.4.3 AA',
+      },
+      {
+        icon: '🏷️',
+        title: 'Semantic HTML',
+        body: 'Always renders a native <button> element — never a <div> with an onClick. The type prop defaults to "button" to prevent accidental form submission. Use type="submit" explicitly inside forms.',
+        badge: 'WCAG 4.1.2',
+      },
+      {
+        icon: '🔊',
+        title: 'Disabled state',
+        body: 'Disabled buttons carry aria-disabled="true" and suppress the onClick handler. The HTML disabled attribute is also applied so they are skipped in tab order. Avoid disabling buttons without an explanation of why — use a tooltip or inline error when possible.',
+        badge: 'WCAG 1.4.3',
+      },
+    ].map(({ icon, title, body, badge }) => (
+      <div key={title} className="border border-[#e5e7eb] rounded-[8px] p-[16px] flex gap-[12px]">
+        <span className="text-[20px] shrink-0 mt-[1px]">{icon}</span>
+        <div>
+          <div className="flex items-center gap-[8px] mb-[4px] flex-wrap">
+            <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif]">{title}</p>
+            <span className="text-[10px] font-bold text-[#075985] bg-[#e0f2fe] px-[6px] py-[1px] rounded-[4px] font-['Roboto',sans-serif]">{badge}</span>
+          </div>
+          <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.6]">{body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+</Unstyled>

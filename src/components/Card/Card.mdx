@@ -1,0 +1,340 @@
+import { Meta, Canvas, Controls, Unstyled } from '@storybook/blocks'
+import * as CardStories from './Card.stories'
+import { Card } from './Card'
+
+<Meta of={CardStories} />
+
+<Unstyled>
+
+<div className="border-b border-[#e5e7eb] pb-[24px] mb-[32px]">
+  <span className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif]">Component</span>
+  <h1 className="text-[32px] font-bold leading-tight text-[#111827] font-['Poppins',sans-serif] mb-[8px]">Card</h1>
+  <p className="text-[16px] text-[#6b7280] leading-[1.6] max-w-[640px] font-['Poppins',sans-serif]">
+    A contained surface for grouping related content and actions. Available in three visual styles — Elevated, Filled, and Outlined — each communicating a different level of hierarchy and separation from the page.
+  </p>
+</div>
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">Playground</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[16px]">
+    Use the controls below to explore every prop combination in real time.
+  </p>
+</div>
+
+</Unstyled>
+
+<Canvas of={CardStories.Default} sourceState="hidden" />
+<Controls of={CardStories.Default} />
+
+<Unstyled>
+
+{/* ── Overview ── */}
+
+<div className="mb-[48px] mt-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Overview</h2>
+  <div className="grid grid-cols-3 gap-[12px]">
+    {[
+      { label: 'Types', value: 'Elevated · Filled · Outlined' },
+      { label: 'States', value: 'Default · Hovered · Focused · Pressed · Dragged · Disabled' },
+      { label: 'Content slots', value: 'Media · Headline · Subhead · Custom children' },
+    ].map(({ label, value }) => (
+      <div key={label} className="bg-[#f9fafb] rounded-[8px] p-[16px] border border-[#e5e7eb]">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif] mb-[4px]">{label}</p>
+        <p className="text-[13px] text-[#374151] font-['Poppins',sans-serif] leading-[1.5]">{value}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── When to Use ── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">When to Use</h2>
+  <div className="grid grid-cols-2 gap-[16px]">
+    <div>
+      <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[12px]">By type</p>
+      <div className="flex flex-col gap-[12px]">
+        {[
+          {
+            label: 'Elevated',
+            bg: '#f9f9f9',
+            text: '#334155',
+            shadow: '0 1px 3px rgba(0,0,0,0.18)',
+            desc: 'Use when the card needs to stand out from the page background with a visible shadow. Ideal for hero cards, featured items, and dashboards.',
+          },
+          {
+            label: 'Filled',
+            bg: '#ffffff',
+            text: '#334155',
+            border: '#e5e7eb',
+            desc: 'Use for flat layouts where shadow would add too much depth. Works well in lists, grids on a neutral background, or when the page itself already has depth.',
+          },
+          {
+            label: 'Outlined',
+            bg: '#ffffff',
+            text: '#334155',
+            border: '#e5e5e5',
+            desc: 'Use to separate content with a visible boundary instead of shadow. Best on white or light-grey page backgrounds where a subtle border provides clear structure.',
+          },
+        ].map(({ label, bg, text, border, shadow, desc }) => (
+          <div key={label} className="flex gap-[10px] items-start">
+            <span style={{ backgroundColor: bg, color: text, border: border ? `1px solid ${border}` : undefined, boxShadow: shadow, fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 11, padding: '2px 10px', borderRadius: 6, whiteSpace: 'nowrap', lineHeight: 1.67, flexShrink: 0 }}>{label}</span>
+            <p className="text-[13px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div>
+      <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[12px]">Interactive vs static</p>
+      <div className="flex flex-col gap-[10px]">
+        <div className="bg-[#f9fafb] rounded-[8px] p-[12px]">
+          <p className="text-[12px] font-bold text-[#374151] font-['Poppins',sans-serif] mb-[4px]">Static card (no onClick)</p>
+          <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">Used as a pure content container. No hover or focus styles are triggered. Suitable for dashboards, profile cards, informational panels.</p>
+        </div>
+        <div className="bg-[#f9fafb] rounded-[8px] p-[12px]">
+          <p className="text-[12px] font-bold text-[#374151] font-['Poppins',sans-serif] mb-[4px]">Clickable card (with onClick)</p>
+          <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">Renders with role="button", keyboard support (Enter / Space), and live hover/press state tracking. Use for navigating to a detail page, selecting an item, or opening a dialog.</p>
+        </div>
+        <div className="bg-[#f9fafb] rounded-[8px] p-[12px]">
+          <p className="text-[12px] font-bold text-[#374151] font-['Poppins',sans-serif] mb-[4px]">Custom content</p>
+          <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">Pass children to replace the default media + text layout with any content. The card handles surface styling; you own the inner structure.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{/* ── Do's and Don'ts ── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Do's and Don'ts</h2>
+  <div className="flex flex-col gap-[32px]">
+
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — match card type to background</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px]">
+          <Card type="Elevated" headlineText="Event Title" subheadText="Mon 14 Apr · 10:00 am" showMedia />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">Elevated on a grey (#f9f9f9) page background creates clear separation without needing a border.</p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — Elevated on a white page</span>
+        </div>
+        <div className="p-[16px] bg-[#ffffff] border border-[#e5e7eb] rounded-[8px]">
+          <Card type="Elevated" headlineText="Event Title" subheadText="Mon 14 Apr · 10:00 am" showMedia />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">On a white page, the Elevated card's #f9f9f9 background barely contrasts — use Outlined instead.</p>
+      </div>
+    </div>
+
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — hide subhead when no secondary info exists</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px]">
+          <Card type="Elevated" headlineText="Profile Complete" showSubhead={false} showMedia={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">A card with only a headline is clean and focused. The empty subhead slot adds no value.</p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — use placeholder subhead text</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px]">
+          <Card type="Elevated" headlineText="Profile Complete" subheadText="Subhead" showSubhead showMedia={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">Leaving "Subhead" as a literal string misleads users and looks unfinished.</p>
+      </div>
+    </div>
+
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — disable the card when the action is unavailable</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px]">
+          <Card type="Outlined" disabled headlineText="Premium Feature" subheadText="Upgrade to unlock" showMedia={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">Disabled styling communicates at a glance that the card is not currently actionable.</p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: '#ffffff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — hide unavailable cards entirely</span>
+        </div>
+        <div className="p-[16px] bg-[#f9fafb] rounded-[8px] flex items-center justify-center min-h-[60px]">
+          <p className="text-[13px] text-[#9ca3af] font-['Poppins',sans-serif] italic">(card hidden)</p>
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">Hiding the card removes context about what features exist. Disabled is better than absent.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{/* ── Anatomy ── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Anatomy</h2>
+  <div className="bg-[#f8fafc] rounded-[12px] p-[32px] mb-[24px] flex justify-center">
+    <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" className="w-full" style={{ maxWidth: '380px', display: 'block', overflow: 'visible' }}>
+
+      {/* Card — Elevated default, with media + text */}
+      <foreignObject x="40" y="30" width="300" height="170">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <Card type="Elevated" headlineText="Headline" subheadText="Subhead" showMedia showSubhead />
+        </div>
+      </foreignObject>
+
+      {/* ─ Callout 1: Card surface — above top-left */}
+      <line x1="60" y1="30" x2="60" y2="19" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="60" cy="30" r="3" fill="#64748b"/>
+      <circle cx="60" cy="8" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="60" y="12" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>1</text>
+
+      {/* ─ Callout 2: Media area — above center of media */}
+      <line x1="190" y1="30" x2="190" y2="19" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="190" cy="30" r="3" fill="#64748b"/>
+      <circle cx="190" cy="8" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="190" y="12" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>2</text>
+
+      {/* ─ Callout 3: Headline — to the right of headline text */}
+      <line x1="340" y1="138" x2="351" y2="138" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="340" cy="138" r="3" fill="#64748b"/>
+      <circle cx="362" cy="138" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="362" y="142" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>3</text>
+
+      {/* ─ Callout 4: Subhead — to the right of subhead text */}
+      <line x1="340" y1="162" x2="351" y2="162" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="340" cy="162" r="3" fill="#64748b"/>
+      <circle cx="362" cy="162" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="362" y="166" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>4</text>
+
+    </svg>
+  </div>
+
+  <div>
+    {[
+      {
+        n: '1',
+        name: 'Card surface',
+        specs: [
+          'Width: 300 px fixed by default; override by wrapping or passing custom children',
+          'Padding: 16 px on all sides (spacing/16). Inner gap between elements: 8 px (spacing/8)',
+          'border-radius: 12 px (radius/lg)',
+          'Elevated: bg #f9f9f9 + drop shadow. Filled: bg #ffffff, no border. Outlined: bg #ffffff + 1 px #e5e5e5 border',
+          'Focused state adds a 2 px #354d97 border. Hovered/Pressed states change the bg to #cccccc / #d9d9d9',
+        ],
+      },
+      {
+        n: '2',
+        name: 'Media area',
+        specs: [
+          'Height: 80 px fixed. Width: fills the card content area (100%)',
+          'border-radius: 8 px (radius/md)',
+          'Default renders a light-blue placeholder with a landscape icon',
+          'Replaced entirely when custom children are passed to the card',
+        ],
+      },
+      {
+        n: '3',
+        name: 'Headline',
+        specs: [
+          'Poppins SemiBold, 16 px, line-height 1.5 (Subheadings/Subheading 2)',
+          'Colour: #333333 (text/default). Disabled: #b3b3b3 (text/disabled)',
+          'Always visible; set via the headlineText prop',
+        ],
+      },
+      {
+        n: '4',
+        name: 'Subhead',
+        specs: [
+          'Poppins Regular, 14 px, line-height 1.5 (Body/Body Small/Reg)',
+          'Colour: #777777 (text/subtle). Disabled: #b3b3b3',
+          'Hidden when showSubhead is false. Gap to headline: 4 px (spacing/4)',
+        ],
+      },
+    ].map(({ n, name, specs }) => (
+      <div key={n} className="flex gap-[14px] py-[12px] border-b border-[#e5e7eb] last:border-0">
+        <span style={{ flexShrink: 0, width: 22, height: 22, borderRadius: '50%', backgroundColor: 'white', border: '1.5px solid #94a3b8', color: '#334155', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 1, fontFamily: 'Roboto, sans-serif' }}>{n}</span>
+        <div>
+          <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[2px]">{name}</p>
+          <ul className="list-none m-0 p-0 flex flex-col gap-[2px]">
+            {specs.map((s, i) => (
+              <li key={i} className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">— {s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── Accessibility ── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Accessibility Guidelines</h2>
+  <div className="grid grid-cols-2 gap-[12px]">
+    {[
+      {
+        icon: '🏷️',
+        title: 'Semantic role',
+        body: 'Static cards render as a plain <div> with no interactive role. Clickable cards (onClick provided) gain role="button" and tabIndex={0} so they appear in tab order and respond to Enter/Space. Never put a clickable card inside a <button> or <a> — that creates nested interactive elements.',
+        badge: 'WCAG 4.1.2',
+      },
+      {
+        icon: '🔲',
+        title: 'Focus visible ring',
+        body: 'Clickable cards show a 2 px #354d97 outline with 2 px offset on keyboard focus. The card also enters its Focused visual state (which matches the design-system Focused variant) so both the outline and the surface colour change simultaneously.',
+        badge: 'WCAG 2.4.7',
+      },
+      {
+        icon: '🎯',
+        title: 'Touch target',
+        body: 'A 300 × 170 px card far exceeds the 44 × 44 px minimum. If you use a very small custom-content card, ensure it still meets the minimum. Never make the card smaller than 44 px in either dimension when it is interactive.',
+        badge: 'WCAG 2.5.5 AAA',
+      },
+      {
+        icon: '📐',
+        title: 'Colour contrast',
+        body: 'Headline #333333 on #f9f9f9 ≈ 10.7:1 (AAA). Subhead #777777 on #f9f9f9 ≈ 4.6:1 (AA). Disabled text #b3b3b3 is intentionally below AA to signal non-interactivity — ensure a non-colour cue (e.g. reduced opacity or a tooltip) reinforces the disabled state.',
+        badge: 'WCAG 1.4.3 AA',
+      },
+      {
+        icon: '🎨',
+        title: 'Colour independence',
+        body: 'Card types are distinguished by shadow (Elevated), background (Filled), and border (Outlined) — not by colour alone. Interaction states change both background colour AND shadow depth, so meaning is conveyed through shape cues as well as colour.',
+        badge: 'WCAG 1.4.1',
+      },
+      {
+        icon: '🔊',
+        title: 'Screen reader context',
+        body: 'If a card represents a navigation target, set an accessible label on the wrapping element or use an <a> anchor inside the card rather than role="button". Use aria-label or an sr-only heading to give screen-reader users a meaningful description of what clicking the card does.',
+        badge: 'WCAG 2.4.6',
+      },
+    ].map(({ icon, title, body, badge }) => (
+      <div key={title} className="border border-[#e5e7eb] rounded-[8px] p-[16px] flex gap-[12px]">
+        <span className="text-[20px] shrink-0 mt-[1px]">{icon}</span>
+        <div>
+          <div className="flex items-center gap-[8px] mb-[4px] flex-wrap">
+            <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif]">{title}</p>
+            <span className="text-[10px] font-bold text-[#075985] bg-[#e0f2fe] px-[6px] py-[1px] rounded-[4px] font-['Roboto',sans-serif]">{badge}</span>
+          </div>
+          <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.6]">{body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+</Unstyled>

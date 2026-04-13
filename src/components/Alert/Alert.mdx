@@ -1,0 +1,401 @@
+import { Meta, Canvas, Controls, Unstyled } from '@storybook/blocks'
+import * as AlertStories from './Alert.stories'
+import { Alert } from './Alert'
+
+<Meta of={AlertStories} />
+
+<Unstyled>
+
+{/* ═══════════════════════════════════════════════════════════════
+    HEADER
+════════════════════════════════════════════════════════════════ */}
+
+<div className="border-b border-[#e5e7eb] pb-[24px] mb-[32px]">
+  <div className="flex items-center gap-[8px] mb-[8px]">
+    <span className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif]">Component</span>
+  </div>
+  <h1 className="text-[32px] font-bold leading-tight text-[#111827] font-['Poppins',sans-serif] mb-[8px]">Alert</h1>
+  <p className="text-[16px] text-[#6b7280] leading-[1.6] max-w-[640px] font-['Poppins',sans-serif]">
+    Surfaces important messages at the right moment — confirmations, warnings, errors and
+    information — in a consistent, accessible format. Supports full‑width banners and
+    contextual inline cards.
+  </p>
+</div>
+
+{/* ═══════════════════════════════════════════════════════════════
+    PLAYGROUND  — Canvas + Controls visible without scrolling
+════════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">Playground</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[16px]">
+    Use the controls below to explore every prop. Changes update the preview in real time.
+  </p>
+</div>
+
+</Unstyled>
+
+<Canvas of={AlertStories.Default} sourceState="hidden" />
+<Controls of={AlertStories.Default} />
+
+<Unstyled>
+
+{/* ═══════════════════════════════════════════════════════════════
+    OVERVIEW
+════════════════════════════════════════════════════════════════ */}
+
+<div className="mt-[56px] mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Overview</h2>
+
+  <div className="grid grid-cols-3 gap-[12px]">
+    {[
+      { label: 'Types',     value: 'Default · Success · Warning · Error · Info' },
+      { label: 'Position',  value: 'Fixed (full-width) · Inline (393 px)' },
+      { label: 'Icon',      value: 'Optional leading icon (20 × 20 px)' },
+      { label: 'CTAs',      value: 'Up to 2 inline text-link actions' },
+      { label: 'Dismiss',   value: 'Always-present close button' },
+      { label: 'Fonts',     value: 'Poppins (title/body) · Roboto (CTA)' },
+    ].map(({ label, value }) => (
+      <div key={label} className="bg-[#f9fafb] rounded-[8px] p-[16px] border border-[#e5e7eb]">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif] mb-[4px]">{label}</p>
+        <p className="text-[13px] text-[#374151] font-['Poppins',sans-serif] leading-[1.5]">{value}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ═══════════════════════════════════════════════════════════════
+    WHEN TO USE
+════════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">When to Use</h2>
+
+  <div className="grid grid-cols-2 gap-[24px]">
+
+    <div>
+      <h3 className="text-[13px] font-bold text-[#374151] font-['Poppins',sans-serif] uppercase tracking-wider mb-[12px]">By Type</h3>
+      <div className="flex flex-col gap-[8px]">
+        {[
+          { type: 'Default',  bg: '#212121', fg: '#ffffff', desc: 'General or system-level notifications with no specific semantic meaning.' },
+          { type: 'Success',  bg: '#dcfce7', fg: '#166534', desc: 'Confirm a completed action — saving, publishing, submitting.' },
+          { type: 'Warning',  bg: '#fef3c7', fg: '#92400e', desc: 'Caution about a potentially harmful or irreversible outcome.' },
+          { type: 'Error',    bg: '#fee2e2', fg: '#991b1b', desc: 'Signal a failure that blocks the user or requires correction.' },
+          { type: 'Info',     bg: '#e0f2fe', fg: '#075985', desc: 'Share helpful, non-critical context or guidance.' },
+        ].map(({ type, bg, fg, desc }) => (
+          <div key={type} className="flex items-start gap-[10px]">
+            <span
+              className="shrink-0 mt-[2px] text-[11px] font-bold px-[8px] py-[2px] rounded-[4px] font-['Roboto',sans-serif]"
+              style={{ background: bg, color: fg }}
+            >
+              {type}
+            </span>
+            <p className="text-[13px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h3 className="text-[13px] font-bold text-[#374151] font-['Poppins',sans-serif] uppercase tracking-wider mb-[12px]">By Position</h3>
+      <div className="flex flex-col gap-[16px]">
+        <div className="border border-[#e5e7eb] rounded-[8px] p-[16px]">
+          <p className="text-[13px] font-bold text-[#374151] font-['Poppins',sans-serif] mb-[4px]">Fixed — Full-width Banner</p>
+          <p className="text-[13px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">
+            Use when the message is global and relates to the entire page context —
+            network errors, session expiry, maintenance notices.
+          </p>
+        </div>
+        <div className="border border-[#e5e7eb] rounded-[8px] p-[16px]">
+          <p className="text-[13px] font-bold text-[#374151] font-['Poppins',sans-serif] mb-[4px]">Inline — 393 px Card</p>
+          <p className="text-[13px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">
+            Use when the message is scoped to a specific section, form, or
+            widget — field validation feedback, step completion status.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{/* ═══════════════════════════════════════════════════════════════
+    DO'S AND DON'TS
+════════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Do's and Don'ts</h2>
+
+  <div className="flex flex-col gap-[32px]">
+
+    {/* Row 1 */}
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#166534] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — Match type to context</span>
+        </div>
+        <Alert type="Success" position="Inline" title="Changes saved" body="Your profile has been updated successfully." showCtAs={false} />
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Use <strong>Success</strong> to confirm a completed action.
+        </p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#991b1b] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — Use Default for positive feedback</span>
+        </div>
+        <Alert type="Default" position="Inline" title="Changes saved" body="Your profile has been updated successfully." showCtAs={false} />
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          <strong>Default</strong> carries no semantic colour cue — users won't associate it with success.
+        </p>
+      </div>
+    </div>
+
+    {/* Row 2 */}
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#166534] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — Keep copy concise and actionable</span>
+        </div>
+        <Alert type="Error" position="Inline" title="Payment failed" body="Your card was declined. Please check your details." cta1Label="Update card" cta2={false} showCtAs={true} />
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Short title, one clear sentence of context, a single next-step CTA.
+        </p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#991b1b] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — Overload with too much text</span>
+        </div>
+        <Alert type="Error" position="Inline" title="There was an unexpected problem processing your payment" body="We were unable to charge the card ending in 4242. This could be due to insufficient funds, an expired card, or your bank blocking the transaction." showCtAs={false} />
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Long titles and body paragraphs reduce scannability and increase cognitive load.
+        </p>
+      </div>
+    </div>
+
+    {/* Row 3 */}
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#166534] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — Use Fixed for global messages</span>
+        </div>
+        <Alert type="Warning" position="Fixed" title="Scheduled maintenance tonight" body="The service will be unavailable from 11 pm – 1 am UTC." showCtAs={false} />
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Full-width banners communicate page-level impact clearly.
+        </p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#991b1b] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — Stack multiple alerts</span>
+        </div>
+        <div className="flex flex-col gap-[4px]">
+          <Alert type="Warning" position="Fixed" title="Scheduled maintenance tonight" body="Service down 11 pm – 1 am UTC." showCtAs={false} />
+          <Alert type="Info" position="Fixed" title="New feature available" body="Try the updated dashboard." showCtAs={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Stacked alerts compete for attention. Show at most one alert at a time.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{/* ═══════════════════════════════════════════════════════════════
+    ANATOMY
+════════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[24px]">Anatomy</h2>
+
+  {/* Callouts sit directly above/beside each element — lines are 13–24 px */}
+  <div className="bg-[#f8fafc] rounded-[12px] p-[32px] mb-[32px] flex justify-center">
+    <svg viewBox="0 0 490 170" xmlns="http://www.w3.org/2000/svg" className="w-full" style={{maxWidth:'490px',display:'block',overflow:'visible'}}>
+
+      {/* ── Real Alert component (Info, Inline) ── */}
+      <foreignObject x="55" y="40" width="393" height="115">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <Alert type="Info" position="Inline" title="Toast message title" body="A short description." icon={true} showCtAs={true} cta1={true} cta2={true} cta1Label="CTA 1" cta2Label="CTA 2" />
+        </div>
+      </foreignObject>
+
+      {/* ── Leader lines: each circle is directly above/below its element ── */}
+
+      {/* 1 — Icon: circle above the bell icon (icon top ≈ y=57) */}
+      <line x1="81" y1="33" x2="81" y2="57" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="81" cy="57" r="3" fill="#64748b"/>
+
+      {/* 2 — Title: circle above the title text (title top ≈ y=56) */}
+      <line x1="170" y1="33" x2="170" y2="56" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="170" cy="56" r="3" fill="#64748b"/>
+
+      {/* 3 — Body: 14 px horizontal from right edge of body text */}
+      <line x1="448" y1="92" x2="462" y2="92" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="448" cy="92" r="3" fill="#64748b"/>
+
+      {/* 4 — CTA button: circle below the first CTA, pointing up */}
+      <line x1="128" y1="158" x2="128" y2="140" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="128" cy="140" r="3" fill="#64748b"/>
+
+      {/* 5 — Close: circle above the close button (close top ≈ y=56) */}
+      <line x1="410" y1="33" x2="410" y2="56" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="410" cy="56" r="3" fill="#64748b"/>
+
+      {/* ── Callout circles ── */}
+
+      {/* 1 Icon */}
+      <circle cx="81" cy="22" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="81" y="26" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>1</text>
+
+      {/* 2 Title */}
+      <circle cx="170" cy="22" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="170" y="26" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>2</text>
+
+      {/* 3 Body */}
+      <circle cx="473" cy="92" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="473" y="96" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>3</text>
+
+      {/* 4 CTA Button */}
+      <circle cx="128" cy="158" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="128" y="162" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>4</text>
+
+      {/* 5 Close */}
+      <circle cx="410" cy="22" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="410" y="26" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>5</text>
+
+    </svg>
+  </div>
+
+  {/* Spec list */}
+  <div className="flex flex-col">
+    {[
+      {
+        n: '1', name: 'Leading Icon',
+        specs: [
+          '20 × 20 px · shrink-0 · colour inherits from type text token',
+          'Hidden when icon={false} · aria-hidden (decorative)',
+        ],
+      },
+      {
+        n: '2', name: 'Title',
+        specs: [
+          'Poppins Bold, 14 px, line-height 1.5',
+          'Colour: type-specific dark token (e.g. #075985 for Info)',
+        ],
+      },
+      {
+        n: '3', name: 'Body',
+        specs: [
+          'Poppins Regular, 14 px, line-height 1.5',
+          'opacity-80 — softens visual hierarchy below title',
+        ],
+      },
+      {
+        n: '4', name: 'CTA Button',
+        specs: [
+          'Roboto Bold, 14 px, underlined · up to 2 buttons, gap-[12px]',
+          'pt-[8px] on the row · hidden when showCtAs={false} or individual cta1/cta2={false}',
+        ],
+      },
+      {
+        n: '5', name: 'Close Button',
+        specs: [
+          'Icon 16 × 16 px inside 32 × 32 px pill · touch target wrapper 44 × 44 px (WCAG 2.5.5 AAA)',
+          'aria-label="Dismiss alert"',
+        ],
+      },
+    ].map(({ n, name, specs }) => (
+      <div key={n} className="flex gap-[14px] py-[12px] border-b border-[#e5e7eb] last:border-0">
+        <span className="shrink-0 w-[22px] h-[22px] rounded-full bg-white border-[1.5px] border-[#94a3b8] text-[#334155] text-[10px] font-bold flex items-center justify-center mt-[1px] font-['Roboto',sans-serif]">{n}</span>
+        <div>
+          <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[2px]">{name}</p>
+          <ul className="list-none m-0 p-0 flex flex-col gap-[2px]">
+            {specs.map((s, i) => (
+              <li key={i} className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">— {s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+
+</div>
+
+{/* ═══════════════════════════════════════════════════════════════
+    ACCESSIBILITY GUIDELINES
+════════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[56px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Accessibility Guidelines</h2>
+
+  <div className="grid grid-cols-2 gap-[12px]">
+    {[
+      {
+        icon: '🔊',
+        title: 'Screen reader announcement',
+        body: 'role="alert" and aria-live="polite" ensure the message is announced automatically when injected into the DOM, without interrupting an ongoing interaction.',
+        badge: 'WCAG 4.1.3',
+      },
+      {
+        icon: '🎯',
+        title: 'Touch target size',
+        body: 'The close button has a 44 × 44 px invisible touch target wrapper around its 32 × 32 px visual element, exceeding the 24 × 24 px AA minimum.',
+        badge: 'WCAG 2.5.5 AAA',
+      },
+      {
+        icon: '🎨',
+        title: 'Colour is not the sole signal',
+        body: 'Every type variant pairs a semantic background colour with matching text, an icon, and a title label — never relying on colour alone to convey meaning.',
+        badge: 'WCAG 1.4.1',
+      },
+      {
+        icon: '🔲',
+        title: 'Focus management',
+        body: 'All interactive elements (close button, CTAs) expose a visible focus-visible outline. CTA buttons are native <button> elements — fully keyboard navigable.',
+        badge: 'WCAG 2.4.7',
+      },
+      {
+        icon: '📐',
+        title: 'Colour contrast',
+        body: 'All type combinations (e.g. #166534 on #dcfce7, #991b1b on #fee2e2) exceed a 4.5 : 1 contrast ratio for 14 px text, meeting WCAG AA for normal text.',
+        badge: 'WCAG 1.4.3 AA',
+      },
+      {
+        icon: '🏷️',
+        title: 'Close button label',
+        body: 'The close button uses aria-label="Dismiss alert" so screen readers announce a meaningful action name, not just "button".',
+        badge: 'WCAG 4.1.2',
+      },
+    ].map(({ icon, title, body, badge }) => (
+      <div key={title} className="border border-[#e5e7eb] rounded-[8px] p-[16px] flex gap-[12px]">
+        <span className="text-[20px] shrink-0 mt-[1px]">{icon}</span>
+        <div>
+          <div className="flex items-center gap-[8px] mb-[4px] flex-wrap">
+            <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif]">{title}</p>
+            <span className="text-[10px] font-bold text-[#075985] bg-[#e0f2fe] px-[6px] py-[1px] rounded-[4px] font-['Roboto',sans-serif]">{badge}</span>
+          </div>
+          <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.6]">{body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ═══════════════════════════════════════════════════════════════
+    ALL VARIANTS
+════════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[16px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">All Variants</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif]">
+    Every exported story — open the <strong>Canvas</strong> tab on any individual story for a full-screen interactive view.
+  </p>
+</div>
+
+</Unstyled>
+

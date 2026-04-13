@@ -1,0 +1,378 @@
+import { Meta, Canvas, Controls, Unstyled } from '@storybook/blocks'
+import * as AccordionStories from './Accordion.stories'
+import { Accordion } from './Accordion'
+
+<Meta of={AccordionStories} />
+
+<Unstyled>
+
+{/* ══════════════════════════════════════════════════════════════
+    HEADER
+══════════════════════════════════════════════════════════════ */}
+
+<div className="border-b border-[#e5e7eb] pb-[24px] mb-[32px]">
+  <span className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif]">Component</span>
+  <h1 className="text-[32px] font-bold leading-tight text-[#111827] font-['Poppins',sans-serif] mt-[6px] mb-[8px]">Accordion</h1>
+  <p className="text-[16px] text-[#6b7280] leading-[1.6] max-w-[640px] font-['Poppins',sans-serif]">
+    Progressively discloses content by toggling a panel open or closed beneath a header row.
+    Keeps interfaces compact while surfacing detail on demand — available in Large and Small sizes
+    with full keyboard and screen-reader support.
+  </p>
+</div>
+
+{/* ══════════════════════════════════════════════════════════════
+    PLAYGROUND
+══════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[16px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">Playground</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[16px]">
+    Use the controls below to explore every prop. Click the rendered accordion to toggle it open and closed.
+  </p>
+</div>
+
+</Unstyled>
+
+<Canvas of={AccordionStories.Default} sourceState="hidden" />
+<Controls of={AccordionStories.Default} />
+
+<Unstyled>
+
+{/* ══════════════════════════════════════════════════════════════
+    OVERVIEW
+══════════════════════════════════════════════════════════════ */}
+
+<div className="mt-[56px] mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Overview</h2>
+  <div className="grid grid-cols-3 gap-[12px]">
+    {[
+      { label: 'Sizes',       value: 'Large (16 px) · Small (14 px)' },
+      { label: 'States',      value: 'Default · Hover · Focused · Pressed · Disabled' },
+      { label: 'Expanded',    value: 'Controlled or uncontrolled open state' },
+      { label: 'Leading Icon',value: 'Optional 16 × 16 px icon (showIcon)' },
+      { label: 'Description', value: 'Optional subtitle below the title (showDescription)' },
+      { label: 'Panel',       value: 'text prop or arbitrary children slot' },
+    ].map(({ label, value }) => (
+      <div key={label} className="bg-[#f9fafb] rounded-[8px] p-[16px] border border-[#e5e7eb]">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif] mb-[4px]">{label}</p>
+        <p className="text-[13px] text-[#374151] font-['Poppins',sans-serif] leading-[1.5]">{value}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ══════════════════════════════════════════════════════════════
+    WHEN TO USE
+══════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">When to Use</h2>
+  <div className="grid grid-cols-2 gap-[24px]">
+
+    <div>
+      <h3 className="text-[13px] font-bold text-[#374151] font-['Poppins',sans-serif] uppercase tracking-wider mb-[12px]">By Size</h3>
+      <div className="flex flex-col gap-[10px]">
+        {[
+          { label: 'Large', bg: '#333333', fg: '#ffffff', desc: 'Use in primary content areas — settings pages, FAQs, product detail panels — where the 16 px title is comfortably readable at arm\'s length.' },
+          { label: 'Small', bg: '#777777', fg: '#ffffff', desc: 'Use in dense UI surfaces — sidebars, data tables, mobile views — where vertical space is at a premium and 14 px text remains legible.' },
+        ].map(({ label, bg, fg, desc }) => (
+          <div key={label} className="flex items-start gap-[10px]">
+            <span className="shrink-0 mt-[2px] text-[11px] font-bold px-[8px] py-[2px] rounded-[4px] font-['Roboto',sans-serif] whitespace-nowrap" style={{ background: bg, color: fg }}>{label}</span>
+            <p className="text-[13px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div className="flex flex-col gap-[12px]">
+      <h3 className="text-[13px] font-bold text-[#374151] font-['Poppins',sans-serif] uppercase tracking-wider mb-[0px]">Ideal Contexts</h3>
+      {[
+        { title: 'FAQs & Help centres',     body: 'Surface answers on demand without overwhelming the page with wall-to-wall text.' },
+        { title: 'Settings & Preferences',  body: 'Group related options into labelled sections that users can expand only when they need to change something.' },
+        { title: 'Progressive disclosure',  body: 'Reveal advanced or secondary information after the user has processed the primary content.' },
+        { title: 'Grouped navigation',      body: 'Nest sub-items inside a labelled accordion rather than a flat list when the hierarchy is shallow (1 level).' },
+      ].map(({ title, body }) => (
+        <div key={title} className="border border-[#e5e7eb] rounded-[8px] p-[14px]">
+          <p className="text-[13px] font-bold text-[#374151] font-['Poppins',sans-serif] mb-[3px]">{title}</p>
+          <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">{body}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</div>
+
+{/* ══════════════════════════════════════════════════════════════
+    DO'S AND DON'TS
+══════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Do's and Don'ts</h2>
+  <div className="flex flex-col gap-[32px]">
+
+    {/* Row 1 — title copy */}
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#166534] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — Use concise, scannable titles</span>
+        </div>
+        <div className="w-[320px]">
+          <Accordion size="Large" expanded={false} title="Billing & Payments" showIcon={true} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Short noun-phrase titles let users scan a list and click only what they need.
+        </p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#991b1b] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — Write full sentences as the title</span>
+        </div>
+        <div className="w-[320px]">
+          <Accordion size="Large" expanded={false} title="Click here to find out everything about how billing and payment processing works on our platform" showIcon={true} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Sentence-length titles wrap awkwardly, break the visual rhythm, and slow scanning.
+        </p>
+      </div>
+    </div>
+
+    {/* Row 2 — multiple open at once */}
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#166534] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — Allow one panel open at a time in lists</span>
+        </div>
+        <div className="w-[320px] flex flex-col gap-[4px]">
+          <Accordion size="Large" expanded={true}  title="Shipping policy" content="Standard delivery takes 3–5 business days." />
+          <Accordion size="Large" expanded={false} title="Return policy" content="Returns accepted within 30 days." />
+          <Accordion size="Large" expanded={false} title="Warranty"      content="All products carry a 12-month warranty." />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Showing one section keeps the page height stable and reduces visual noise.
+        </p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#991b1b] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — Open all panels simultaneously by default</span>
+        </div>
+        <div className="w-[320px] flex flex-col gap-[4px]">
+          <Accordion size="Large" expanded={true} title="Shipping policy"  content="Standard delivery takes 3–5 business days." />
+          <Accordion size="Large" expanded={true} title="Return policy"    content="Returns accepted within 30 days." />
+          <Accordion size="Large" expanded={true} title="Warranty"         content="All products carry a 12-month warranty." />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          All panels expanded negates the space-saving benefit of the accordion pattern.
+        </p>
+      </div>
+    </div>
+
+    {/* Row 3 — size consistency */}
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#166534] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — Keep size consistent within a group</span>
+        </div>
+        <div className="w-[320px] flex flex-col gap-[4px]">
+          <Accordion size="Small" expanded={false} title="Account settings" />
+          <Accordion size="Small" expanded={false} title="Notification preferences" />
+          <Accordion size="Small" expanded={false} title="Privacy controls" />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Uniform sizing creates a cohesive, predictable visual rhythm in lists.
+        </p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#991b1b] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — Mix sizes in the same group</span>
+        </div>
+        <div className="w-[320px] flex flex-col gap-[4px]">
+          <Accordion size="Large" expanded={false} title="Account settings" />
+          <Accordion size="Small" expanded={false} title="Notification preferences" />
+          <Accordion size="Large" expanded={false} title="Privacy controls" />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Mixed sizes feel inconsistent and suggest unintended hierarchy between equal items.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{/* ══════════════════════════════════════════════════════════════
+    ANATOMY
+══════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[24px]">Anatomy</h2>
+
+  {/* Callouts sit directly above/beside each element — lines are 10–14 px */}
+  <div className="bg-[#f8fafc] rounded-[12px] p-[32px] mb-[32px] flex justify-center">
+    <svg viewBox="0 0 430 163" xmlns="http://www.w3.org/2000/svg" className="w-full" style={{maxWidth:'430px',display:'block',overflow:'visible'}}>
+
+      {/* ── Real Accordion component (Large, expanded) ── */}
+      <foreignObject x="75" y="38" width="280" height="92">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <Accordion size="Large" expanded={true} title="Accordion title" showIcon={true} content="Panel content text." />
+        </div>
+      </foreignObject>
+
+      {/* ── 13 px vertical drops from circles to element tops ── */}
+
+      {/* 1 — Icon: circle sits directly above the search icon */}
+      <line x1="99" y1="33" x2="99" y2="46" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="99" cy="46" r="3" fill="#64748b"/>
+
+      {/* 2 — Title: circle above title text */}
+      <line x1="200" y1="33" x2="200" y2="46" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="200" cy="46" r="3" fill="#64748b"/>
+
+      {/* 3 — Chevron: circle above the chevron zone */}
+      <line x1="333" y1="33" x2="333" y2="46" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="333" cy="46" r="3" fill="#64748b"/>
+
+      {/* 4 — Content: 12 px horizontal from right edge of panel */}
+      <line x1="355" y1="106" x2="367" y2="106" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="355" cy="106" r="3" fill="#64748b"/>
+
+      {/* 5 — Divider: circle below, 10 px vertical pointing up */}
+      <line x1="215" y1="141" x2="215" y2="130" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="215" cy="130" r="3" fill="#64748b"/>
+
+      {/* ── Callout circles ── */}
+
+      <circle cx="99" cy="22" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="99" y="26" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>1</text>
+
+      <circle cx="200" cy="22" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="200" y="26" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>2</text>
+
+      <circle cx="333" cy="22" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="333" y="26" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>3</text>
+
+      <circle cx="378" cy="106" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="378" y="110" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>4</text>
+
+      <circle cx="215" cy="152" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="215" y="156" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>5</text>
+
+    </svg>
+  </div>
+
+  {/* Spec list */}
+  <div className="flex flex-col">
+    {[
+      {
+        n: '1', name: 'Leading Icon',
+        specs: ['16 × 16 px · shrink-0 · hidden when showIcon={false}', 'aria-hidden — decorative, not announced by screen readers'],
+      },
+      {
+        n: '2', name: 'Title',
+        specs: [
+          'Poppins Bold · Large: 16 px · Small: 14 px · line-height 1.5',
+          'Default: #333333 · Disabled: #b3b3b3',
+          'Optional description below: Poppins Regular 12 px, #777777 (showDescription prop)',
+        ],
+      },
+      {
+        n: '3', name: 'Chevron Toggle',
+        specs: [
+          '16 × 16 px icon (ChevronDown ↔ ChevronUp) · aria-hidden',
+          'Wrapped in min-44 × 44 px touch target (WCAG 2.5.5 AAA)',
+          'Rotates on expand; state conveyed via aria-expanded on the button',
+        ],
+      },
+      {
+        n: '4', name: 'Content Panel',
+        specs: [
+          'Large: pb-[16px] px-[16px] · text-[16px]  ·  Small: pb-[12px] px-[12px] · text-[12px]',
+          'Accepts children slot or falls back to the content string prop',
+        ],
+      },
+      {
+        n: '5', name: 'Divider',
+        specs: ['1 px line · bg-[#e5e5e5]', 'Visible below the header when collapsed and below the panel when expanded'],
+      },
+    ].map(({ n, name, specs }) => (
+      <div key={n} className="flex gap-[14px] py-[12px] border-b border-[#e5e7eb] last:border-0">
+        <span className="shrink-0 w-[22px] h-[22px] rounded-full bg-white border-[1.5px] border-[#94a3b8] text-[#334155] text-[10px] font-bold flex items-center justify-center mt-[1px] font-['Roboto',sans-serif]">{n}</span>
+        <div>
+          <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[2px]">{name}</p>
+          <ul className="list-none m-0 p-0 flex flex-col gap-[2px]">
+            {specs.map((s, i) => (
+              <li key={i} className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">— {s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+
+</div>
+
+{/* ══════════════════════════════════════════════════════════════
+    ACCESSIBILITY GUIDELINES
+══════════════════════════════════════════════════════════════ */}
+
+<div className="mb-[56px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">Accessibility Guidelines</h2>
+  <div className="grid grid-cols-2 gap-[12px]">
+    {[
+      {
+        icon: '🔊',
+        title: 'Expanded state announced',
+        body: 'The header is a native <button> with aria-expanded={true|false}. Screen readers announce "Accordion title, expanded, button" or "…collapsed, button" — no custom ARIA roles needed.',
+        badge: 'WCAG 4.1.2',
+      },
+      {
+        icon: '🎯',
+        title: 'Touch target size',
+        body: 'The chevron icon is wrapped in a min-h-[44px] min-w-[44px] container, exceeding the 24 × 24 px AA minimum. The full-width header button further enlarges the effective tap area.',
+        badge: 'WCAG 2.5.5 AAA',
+      },
+      {
+        icon: '⌨️',
+        title: 'Keyboard operation',
+        body: 'Tab focuses the header button. Enter or Space toggles the panel. The disabled state sets the HTML disabled attribute, removing the button from the tab order automatically.',
+        badge: 'WCAG 2.1.1',
+      },
+      {
+        icon: '🔲',
+        title: 'Visible focus indicator',
+        body: 'focus-visible applies a 2 px outline in #354d97 (the primary brand blue) with a -2 px inset offset, clearly visible on all background colours without causing layout shift.',
+        badge: 'WCAG 2.4.7',
+      },
+      {
+        icon: '📐',
+        title: 'Colour contrast',
+        body: 'Title #333333 on white exceeds 12 : 1. Subtle text #777777 on white is 4.6 : 1 (AA pass for normal text). Disabled #b3b3b3 is intentionally below threshold — disabled elements are exempt.',
+        badge: 'WCAG 1.4.3 AA',
+      },
+      {
+        icon: '🎨',
+        title: 'Colour-independent state',
+        body: 'Collapsed vs expanded is indicated by chevron direction (▼ ↔ ▲) AND aria-expanded — never by colour alone. The disabled state is communicated by the disabled attribute, not just muted text.',
+        badge: 'WCAG 1.4.1',
+      },
+    ].map(({ icon, title, body, badge }) => (
+      <div key={title} className="border border-[#e5e7eb] rounded-[8px] p-[16px] flex gap-[12px]">
+        <span className="text-[20px] shrink-0 mt-[1px]">{icon}</span>
+        <div>
+          <div className="flex items-center gap-[8px] mb-[4px] flex-wrap">
+            <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif]">{title}</p>
+            <span className="text-[10px] font-bold text-[#075985] bg-[#e0f2fe] px-[6px] py-[1px] rounded-[4px] font-['Roboto',sans-serif]">{badge}</span>
+          </div>
+          <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.6]">{body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+</Unstyled>

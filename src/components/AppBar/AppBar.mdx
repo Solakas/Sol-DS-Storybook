@@ -1,0 +1,376 @@
+import { Meta, Canvas, Controls, Unstyled } from '@storybook/blocks'
+import * as AppBarStories from './AppBar.stories'
+import { AppBar } from './AppBar'
+
+<Meta of={AppBarStories} />
+
+<Unstyled>
+
+<div className="border-b border-[#e5e7eb] pb-[24px] mb-[32px]">
+  <span className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif]">Component</span>
+  <h1 className="text-[32px] font-bold leading-tight text-[#111827] font-['Poppins',sans-serif] mb-[8px]">App Bar</h1>
+  <p className="text-[16px] text-[#6b7280] leading-[1.6] max-w-[640px] font-['Poppins',sans-serif]">
+    The App Bar sits at the top of every screen, giving users access to navigation, search, and contextual actions. It comes in two types — Main View (with a search bar) and Page View (with a title) — each at three height tiers.
+  </p>
+</div>
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">Playground</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[16px]">
+    Use the controls below to explore every prop. Changes update the preview in real time.
+  </p>
+</div>
+
+</Unstyled>
+
+<Canvas of={AppBarStories.Default} sourceState="hidden" />
+<Controls of={AppBarStories.Default} />
+
+<Unstyled>
+
+{/* ── Overview ─────────────────────────────────────────────────────────── */}
+
+<div className="mt-[48px] mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">Overview</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[20px]">
+    A summary of all configurable properties.
+  </p>
+  <div className="grid grid-cols-3 gap-[12px]">
+    {[
+      { label: 'Types', value: 'Main View · Page View' },
+      { label: 'Sizes', value: 'Small (64px) · Medium (112px) · Large (152px)' },
+      { label: 'Search bar', value: 'Present in Main View; small (44px) or large (56px) pill' },
+      { label: 'Avatar & badge', value: '36×36px avatar with optional notification count badge' },
+      { label: 'Title / Subtitle', value: 'Page View shows headline + optional subtitle; three type sizes' },
+      { label: 'Actions', value: 'Menu, Back, Search, More — all 44×44px touch targets' },
+    ].map(({ label, value }) => (
+      <div key={label} className="bg-[#f9fafb] rounded-[8px] p-[16px] border border-[#e5e7eb]">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-[#9ca3af] font-['Roboto',sans-serif] mb-[4px]">{label}</p>
+        <p className="text-[13px] text-[#374151] font-['Poppins',sans-serif] leading-[1.5]">{value}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── When to Use ──────────────────────────────────────────────────────── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">When to Use</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[20px]">
+    Choose the right type and size for the context.
+  </p>
+  <div className="grid grid-cols-2 gap-[16px]">
+
+    {/* Type guide */}
+    <div className="bg-[#f9fafb] rounded-[8px] p-[20px]">
+      <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">By type</p>
+      <div className="flex flex-col gap-[14px]">
+        {[
+          { label: 'Main View', bg: '#354d97', text: '#ffffff', desc: 'Use on home screens and discovery pages where search is the primary action. The avatar gives quick access to account settings.' },
+          { label: 'Page View', bg: '#e5e5e5', text: '#333333', desc: 'Use when the user has navigated into a specific page. The headline names the screen; the back button provides a clear exit path.' },
+        ].map(({ label, bg, text, desc }) => (
+          <div key={label} className="flex gap-[12px] items-start">
+            <span
+              className="shrink-0 px-[8px] py-[3px] rounded-[9999px] text-[11px] font-bold font-['Roboto',sans-serif] leading-[1.4]"
+              style={{ backgroundColor: bg, color: text }}
+            >{label}</span>
+            <p className="text-[13px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Size guide */}
+    <div className="bg-[#f9fafb] rounded-[8px] p-[20px]">
+      <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[16px]">By size</p>
+      <div className="flex flex-col gap-[14px]">
+        {[
+          { size: 'Small', height: '64px', tip: 'Compact screens, modals, and bottom-sheet flows where vertical space is precious.' },
+          { size: 'Medium', height: '112px', tip: 'Standard phone layout. Stacked nav + search row adds breathing room without sacrificing too much space.' },
+          { size: 'Large', height: '152px', tip: 'Prominent entry points such as app home or product landing pages where search deserves extra visual weight.' },
+        ].map(({ size, height, tip }) => (
+          <div key={size} className="flex gap-[12px] items-start">
+            <span className="shrink-0 text-[11px] font-bold text-[#374151] bg-[#f3f4f6] rounded-[4px] px-[6px] py-[2px] font-['Roboto',sans-serif] whitespace-nowrap">{size} · {height}</span>
+            <p className="text-[13px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">{tip}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{/* ── Do's and Don'ts ──────────────────────────────────────────────────── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">Do's and Don'ts</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[20px]">
+    Common misuse patterns and the correct alternative.
+  </p>
+  <div className="flex flex-col gap-[32px]">
+
+    {/* Pair 1 */}
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#166534] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — use Main View for home/search screens</span>
+        </div>
+        <div className="max-w-[393px] overflow-hidden rounded-[4px]">
+          <AppBar type="Main View" size="Small" badgeCount={2} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          The search bar is the dominant action on discovery screens. Main View surfaces it immediately.
+        </p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#991b1b] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — use Page View on a home screen</span>
+        </div>
+        <div className="max-w-[393px] overflow-hidden rounded-[4px]">
+          <AppBar type="Page View" size="Small" headline="Home" showSubtitle={false} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Page View hides the search bar and adds a back button that has no meaningful destination from the home screen.
+        </p>
+      </div>
+    </div>
+
+    {/* Pair 2 */}
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#166534] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — include a subtitle when context helps</span>
+        </div>
+        <div className="max-w-[393px] overflow-hidden rounded-[4px]">
+          <AppBar type="Page View" size="Medium" headline="Order #4821" subtitle="Delivered 10 Apr" showSubtitle={true} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          A concise subtitle adds navigational context without overwhelming the headline.
+        </p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#991b1b] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — put long sentences in headline or subtitle</span>
+        </div>
+        <div className="max-w-[393px] overflow-hidden rounded-[4px]">
+          <AppBar type="Page View" size="Medium" headline="Your recent order details and tracking" subtitle="Showing the latest status update for this purchase" showSubtitle={true} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          Long copy truncates at small viewports and reduces legibility. Keep headline ≤ 4 words.
+        </p>
+      </div>
+    </div>
+
+    {/* Pair 3 */}
+    <div className="grid grid-cols-2 gap-[16px]">
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#166534] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✓</span>
+          <span className="text-[13px] font-bold text-[#166534] font-['Poppins',sans-serif]">Do — scale up to Large on spacious screens</span>
+        </div>
+        <div className="max-w-[393px] overflow-hidden rounded-[4px]">
+          <AppBar type="Main View" size="Large" badgeCount={0} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          The Large search bar (56px) is easier to tap and signals search as the primary CTA on landing pages.
+        </p>
+      </div>
+      <div>
+        <div className="flex items-center gap-[6px] mb-[10px]">
+          <span className="w-[18px] h-[18px] rounded-full bg-[#991b1b] text-white text-[11px] font-bold flex items-center justify-center font-['Roboto',sans-serif]">✕</span>
+          <span className="text-[13px] font-bold text-[#991b1b] font-['Poppins',sans-serif]">Don't — use Large in modals or tight viewports</span>
+        </div>
+        <div className="max-w-[393px] overflow-hidden rounded-[4px]">
+          <AppBar type="Main View" size="Small" badgeCount={0} />
+        </div>
+        <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] mt-[8px] leading-[1.5]">
+          In confined spaces use Small to preserve vertical room for the content below the bar.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{/* ── Anatomy ──────────────────────────────────────────────────────────── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">Anatomy</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[20px]">
+    Key elements of a Main View Small app bar.
+  </p>
+
+  <div className="bg-[#f8fafc] rounded-[12px] p-[32px] mb-[32px] flex justify-center">
+    <svg viewBox="0 0 503 130" xmlns="http://www.w3.org/2000/svg"
+         className="w-full" style={{maxWidth:'503px',display:'block',overflow:'visible'}}>
+
+      {/* Real component */}
+      <foreignObject x="55" y="36" width="393" height="64">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <AppBar type="Main View" size="Small" badgeCount={3} />
+        </div>
+      </foreignObject>
+
+      {/* 1 — Menu button: directly above */}
+      <line x1="77" y1="29" x2="77" y2="44" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="77" cy="44" r="3" fill="#64748b"/>
+      <circle cx="77" cy="18" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="77" y="22" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>1</text>
+
+      {/* 2 — Search bar: directly above centre */}
+      <line x1="255" y1="29" x2="255" y2="44" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="255" cy="44" r="3" fill="#64748b"/>
+      <circle cx="255" cy="18" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="255" y="22" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>2</text>
+
+      {/* 3 — Avatar: directly above */}
+      <line x1="422" y1="29" x2="422" y2="44" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="422" cy="44" r="3" fill="#64748b"/>
+      <circle cx="422" cy="18" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="422" y="22" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>3</text>
+
+      {/* 4 — Badge: below avatar area */}
+      <line x1="403" y1="108" x2="403" y2="94" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="403" cy="94" r="3" fill="#64748b"/>
+      <circle cx="403" cy="119" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="403" y="123" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>4</text>
+
+      {/* 5 — Bottom border: short right-side horizontal */}
+      <line x1="448" y1="100" x2="462" y2="100" stroke="#94a3b8" strokeWidth="1"/>
+      <circle cx="448" cy="100" r="3" fill="#64748b"/>
+      <circle cx="473" cy="100" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5"/>
+      <text x="473" y="104" textAnchor="middle" style={{fontSize:'10px',fontWeight:'bold',fill:'#334155',fontFamily:'Roboto, sans-serif'}}>5</text>
+
+    </svg>
+  </div>
+
+  {/* Spec list */}
+  <div>
+    {[
+      {
+        n: '1',
+        name: 'Menu (Hamburger) Button',
+        specs: [
+          '44×44 px touch target wrapper (WCAG 2.5.5)',
+          '16×16 px icon, stroke #333333',
+          'aria-label="Open menu"',
+        ],
+      },
+      {
+        n: '2',
+        name: 'Search Bar',
+        specs: [
+          'Full-width pill, height 44px (Small/Medium) or 56px (Large)',
+          'Background #f9f9f9 · border #e5e5e5 · radius 9999px',
+          'Placeholder text 14px/16px Poppins, colour #777777',
+          'Leading search icon + trailing mic icon',
+        ],
+      },
+      {
+        n: '3',
+        name: 'Avatar',
+        specs: [
+          '36×36 px, rounded-full, object-cover',
+          'Falls back to an SVG placeholder when no avatarSrc is provided',
+          '44×44 px touch target · aria-label="Open account menu"',
+        ],
+      },
+      {
+        n: '4',
+        name: 'Notification Badge',
+        specs: [
+          'Absolute-positioned bottom-left of avatar',
+          'Min 16×20 px · radius 9999px',
+          'Background #fee2e2 · text #991b1b · Poppins Bold 12px',
+          'Hidden when badgeCount is 0',
+        ],
+      },
+      {
+        n: '5',
+        name: 'Bottom Divider',
+        specs: [
+          '1 px border-b, colour #e5e5e5',
+          'Separates the app bar from the page content',
+        ],
+      },
+    ].map(({ n, name, specs }) => (
+      <div key={n} className="flex gap-[14px] py-[12px] border-b border-[#e5e7eb] last:border-0">
+        <span className="shrink-0 w-[22px] h-[22px] rounded-full bg-white border-[1.5px] border-[#94a3b8] text-[#334155] text-[10px] font-bold flex items-center justify-center mt-[1px] font-['Roboto',sans-serif]">{n}</span>
+        <div>
+          <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[2px]">{name}</p>
+          <ul className="list-none m-0 p-0 flex flex-col gap-[2px]">
+            {specs.map((s, i) => (
+              <li key={i} className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.5]">— {s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── Accessibility ─────────────────────────────────────────────────────── */}
+
+<div className="mb-[48px]">
+  <h2 className="text-[20px] font-bold text-[#111827] font-['Poppins',sans-serif] mb-[4px]">Accessibility Guidelines</h2>
+  <p className="text-[14px] text-[#6b7280] font-['Poppins',sans-serif] mb-[20px]">
+    How the App Bar meets WCAG 2.1 AA requirements.
+  </p>
+  <div className="grid grid-cols-2 gap-[12px]">
+    {[
+      {
+        icon: '🔊',
+        title: 'Screen reader labels',
+        body: 'Every icon-only button carries an explicit aria-label: "Open menu", "Go back", "Open search", "More options", and "Open account menu". The notification badge includes an aria-label like "3 notifications".',
+        badge: 'WCAG 4.1.2',
+      },
+      {
+        icon: '🎯',
+        title: 'Touch target size',
+        body: 'All interactive icons (menu, back, more, avatar) are wrapped in 44×44 px containers, meeting WCAG 2.5.5 AAA. The search bar is at least 44 px tall with full-width tap area.',
+        badge: 'WCAG 2.5.5 AAA',
+      },
+      {
+        icon: '🎨',
+        title: 'Colour independence',
+        body: 'The back chevron uses brand blue #354d97 to signal interactivity, but its position and arrow shape convey navigation independently of colour. Search and mic icons use neutral grey.',
+        badge: 'WCAG 1.4.1',
+      },
+      {
+        icon: '🔲',
+        title: 'Focus management',
+        body: 'All buttons and the search bar use focus-visible:outline with a 2 px offset in #354d97, providing clear keyboard focus indication without interfering with pointer interactions.',
+        badge: 'WCAG 2.4.7',
+      },
+      {
+        icon: '📐',
+        title: 'Colour contrast',
+        body: '#333333 on #ffffff (headline/icon) = 12.6:1. #777777 on #f9f9f9 (search placeholder) = 4.5:1. #991b1b on #fee2e2 (badge) = 5.1:1. All pass AA.',
+        badge: 'WCAG 1.4.3 AA',
+      },
+      {
+        icon: '🏷️',
+        title: 'Decorative icon suppression',
+        body: 'All inline SVG icons carry aria-hidden="true" and focusable="false" so screen readers skip them and only announce the parent button\'s aria-label.',
+        badge: 'WCAG 4.1.2',
+      },
+    ].map(({ icon, title, body, badge }) => (
+      <div key={title} className="border border-[#e5e7eb] rounded-[8px] p-[16px] flex gap-[12px]">
+        <span className="text-[20px] shrink-0 mt-[1px]">{icon}</span>
+        <div>
+          <div className="flex items-center gap-[8px] mb-[4px] flex-wrap">
+            <p className="text-[13px] font-bold text-[#111827] font-['Poppins',sans-serif]">{title}</p>
+            <span className="text-[10px] font-bold text-[#075985] bg-[#e0f2fe] px-[6px] py-[1px] rounded-[4px] font-['Roboto',sans-serif]">{badge}</span>
+          </div>
+          <p className="text-[12px] text-[#6b7280] font-['Poppins',sans-serif] leading-[1.6]">{body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+</Unstyled>

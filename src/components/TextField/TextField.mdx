@@ -1,0 +1,389 @@
+import { Meta, Canvas, Controls, Unstyled } from '@storybook/blocks'
+import * as TextFieldStories from './TextField.stories'
+import { TextField } from './TextField'
+
+<Meta of={TextFieldStories} />
+
+<Unstyled>
+
+<div style={{ borderBottom: '1px solid #e5e7eb', paddingBottom: 24, marginBottom: 32 }}>
+  <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#9ca3af', fontFamily: "'Roboto', sans-serif" }}>Component</span>
+  <h1 style={{ fontSize: 32, fontWeight: 700, lineHeight: 1.2, color: '#111827', fontFamily: "'Poppins', sans-serif", margin: '8px 0' }}>TextField</h1>
+  <p style={{ fontSize: 16, color: '#6b7280', lineHeight: 1.6, maxWidth: 640, fontFamily: "'Poppins', sans-serif", margin: 0 }}>
+    A single-line text input with a stacked label, optional leading and trailing icons, prefix/suffix text, and a helper message row. Supports default, hover, focused, disabled, read-only, and destructive states in Large and Small sizes.
+  </p>
+</div>
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 4 }}>Playground</h2>
+  <p style={{ fontSize: 14, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>
+    Use the controls below to explore every prop. Changes update the preview in real time.
+  </p>
+</div>
+
+</Unstyled>
+
+<Canvas of={TextFieldStories.Default} sourceState="hidden" />
+<Controls of={TextFieldStories.Default} />
+
+<Unstyled>
+
+{/* ── Overview ───────────────────────────────────────────────────────────────── */}
+
+<div style={{ marginTop: 48, marginBottom: 32 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>Overview</h2>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+    {[
+      { label: 'Sizes', value: 'Large (16 px) · Small (14 px)' },
+      { label: 'Interaction states', value: 'Default · Hover · Focused' },
+      { label: 'Modifiers', value: 'Disabled · Read-only · Destructive' },
+      { label: 'Optional icons', value: 'Leading (search) · Trailing (send)' },
+      { label: 'Optional text', value: 'Prefix · Suffix · Helper message' },
+      { label: 'Label position', value: 'Stacked inside — always visible above value' },
+    ].map(({ label, value }) => (
+      <div key={label} style={{ backgroundColor: '#f9fafb', borderRadius: 8, padding: 16, border: '1px solid #e5e7eb' }}>
+        <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#9ca3af', fontFamily: "'Roboto', sans-serif", marginBottom: 4 }}>{label}</p>
+        <p style={{ fontSize: 13, color: '#374151', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>{value}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── When to Use ─────────────────────────────────────────────────────────────── */}
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>When to Use</h2>
+  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+
+    {/* Left — state guide */}
+    <div style={{ backgroundColor: '#f9fafb', borderRadius: 8, padding: 20, border: '1px solid #e5e7eb' }}>
+      <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 12 }}>State guide</p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {[
+          { bg: '#354d97', text: '#ffffff', label: 'Focused', desc: 'Blue border + label to indicate the field is active. Used automatically on native focus.' },
+          { bg: '#cccccc', text: '#1a1a1a', label: 'Hover', desc: 'Grey fill when the user moves the cursor over the field without clicking.' },
+          { bg: '#ef4444', text: '#ffffff', label: 'Destructive', desc: 'Red border + bold helper text for validation errors or invalid input.' },
+          { bg: '#ebebeb', text: '#b3b3b3', label: 'Disabled', desc: 'Grey fill + muted text. Use when the field is temporarily unavailable.' },
+        ].map(({ bg, text, label, desc }) => (
+          <div key={label} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+            <span style={{ backgroundColor: bg, color: text, fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4, fontFamily: "'Roboto', sans-serif", whiteSpace: 'nowrap', flexShrink: 0 }}>{label}</span>
+            <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Right — context cards */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 6 }}>Large vs Small</p>
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>Use <strong>Large</strong> (16 px) for primary form fields where the input is the main focus — registration, search, checkout. Use <strong>Small</strong> (14 px) in dense layouts like data tables, filter bars, or settings panels where vertical space is at a premium.</p>
+      </div>
+      <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 6 }}>Prefix & Suffix</p>
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>Attach a <strong>prefix</strong> to show a currency symbol ("$") or unit label before the value, or a <strong>suffix</strong> for units after ("kg", ".00"). Prefer these over placeholder text when the unit is always required, so it remains visible after the user types.</p>
+      </div>
+      <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 6 }}>Read-only</p>
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>Use read-only fields in confirmation summaries or profile views where the user should see — but not change — a value. Unlike disabled, read-only fields can still be focused and their text can be copied.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{/* ── Do's and Don'ts ─────────────────────────────────────────────────────────── */}
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 24 }}>Do's and Don'ts</h2>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+
+    {/* Pair 1 — label clarity */}
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#166534', fontFamily: "'Poppins', sans-serif" }}>Do — use short, specific labels</span>
+        </div>
+        <TextField label="Email address" placeholder="you@example.com" showLeadingIcon={false} showTrailingIcon={false} />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>A concise label that names the exact data expected helps users fill in forms quickly without reading surrounding context.</p>
+      </div>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#991b1b', fontFamily: "'Poppins', sans-serif" }}>Don't — use generic or missing labels</span>
+        </div>
+        <TextField label="Field" placeholder="Enter value here..." showLeadingIcon={false} showTrailingIcon={false} />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>A vague label like "Field" forces users to rely on context to understand what to enter, increasing cognitive load and errors.</p>
+      </div>
+    </div>
+
+    {/* Pair 2 — destructive for errors only */}
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#166534', fontFamily: "'Poppins', sans-serif" }}>Do — show destructive only after an error</span>
+        </div>
+        <TextField label="Email address" value="not-an-email" destructive helperText="Enter a valid email address" showLeadingIcon={false} showTrailingIcon={false} />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>Trigger the destructive state after validation fails — on blur or form submit. The red border + bold message pinpoints exactly what needs fixing.</p>
+      </div>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#991b1b', fontFamily: "'Poppins', sans-serif" }}>Don't — show destructive before input</span>
+        </div>
+        <TextField label="Email address" destructive helperText="This field is required" showLeadingIcon={false} showTrailingIcon={false} />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>Pre-filling errors before the user types creates anxiety and implies the form is already broken. Validate only after interaction.</p>
+      </div>
+    </div>
+
+    {/* Pair 3 — helper text usage */}
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#166534', fontFamily: "'Poppins', sans-serif" }}>Do — use helper text to set expectations</span>
+        </div>
+        <TextField label="Password" placeholder="••••••••" showLeadingIcon={false} showTrailingIcon={false} helperText="Minimum 8 characters, at least one number" />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>Neutral helper text is ideal for format hints, character requirements, or privacy notes — helping users get it right the first time.</p>
+      </div>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#991b1b', fontFamily: "'Poppins', sans-serif" }}>Don't — repeat the label in helper text</span>
+        </div>
+        <TextField label="Password" placeholder="••••••••" showLeadingIcon={false} showTrailingIcon={false} helperText="Enter your password" />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>Helper text that merely restates the label adds visual noise without providing value. Use the space for genuinely useful guidance instead.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{/* ── Anatomy ────────────────────────────────────────────────────────────────── */}
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>Anatomy</h2>
+
+  <div style={{ backgroundColor: '#f8fafc', borderRadius: 12, padding: '44px 24px 32px', marginBottom: 24, display: 'flex', justifyContent: 'center' }}>
+    {/*
+      Geometry reference (all SVG coords):
+        foreignObject  x=40  y=30  w=300  h=92
+        Box            x=40..340   y=30..90   (py=8, label 20px, input-row 24px, py=8 → 60px)
+        Leading icon   centre x=64, y=60  (40+16+8=64, box mid y=30+30=60)
+        Content area   x=80..300   (40+16+16+8=80 … 40+300−16−8−16=300)
+        Label row      y=38..58    mid y=48
+        Input row      y=58..82    mid y=70
+          Prefix "$"   x≈80..89    mid x=84
+          Input text   x≈97..276   (flex:1)   mid x≈186
+          Suffix "kg"  x≈284..300  mid x=292
+        Trailing icon  centre x=316, y=60  (40+300−16−8=316)
+        Helper text    y=94..114   mid y=104  (box 60 + gap 4 = 94)
+    */}
+    <svg viewBox="0 0 450 135" xmlns="http://www.w3.org/2000/svg"
+         style={{ width: '100%', maxWidth: 450, display: 'block', overflow: 'visible' }}>
+
+      {/* ── Real component ─────────────────────────────────────────────────── */}
+      <foreignObject x={40} y={30} width={300} height={92}>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <TextField
+            label="Label"
+            value="99.99"
+            state="focused"
+            showPrefix={true}
+            prefix="$"
+            showSuffix={true}
+            suffix="kg"
+            showLeadingIcon={true}
+            showTrailingIcon={true}
+            showHelperText={true}
+            helperText="Feedback message"
+          />
+        </div>
+      </foreignObject>
+
+      {/* ── Callout 1 — Leading icon (above) ───────────────────────────────── */}
+      <line x1="64" y1="58" x2="64" y2="16" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="64" cy="59" r="3" fill="#64748b" />
+      <circle cx="64" cy="13" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="64" y="17" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>1</text>
+
+      {/* ── Callout 2 — Stacked label (above) ──────────────────────────────── */}
+      <line x1="130" y1="47" x2="130" y2="16" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="130" cy="48" r="3" fill="#64748b" />
+      <circle cx="130" cy="13" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="130" y="17" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>2</text>
+
+      {/* ── Callout 3 — Input value / placeholder (above) ──────────────────── */}
+      <line x1="196" y1="70" x2="196" y2="16" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="196" cy="71" r="3" fill="#64748b" />
+      <circle cx="196" cy="13" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="196" y="17" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>3</text>
+
+      {/* ── Callout 4 — Trailing icon (above) ──────────────────────────────── */}
+      <line x1="316" y1="58" x2="316" y2="16" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="316" cy="59" r="3" fill="#64748b" />
+      <circle cx="316" cy="13" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="316" y="17" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>4</text>
+
+      {/* ── Callout 5 — Prefix (left horizontal) ───────────────────────────── */}
+      <line x1="27" y1="70" x2="81" y2="70" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="84" cy="70" r="3" fill="#64748b" />
+      <circle cx="15" cy="70" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="15" y="74" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>5</text>
+
+      {/* ── Callout 6 — Suffix (right horizontal) ──────────────────────────── */}
+      <line x1="295" y1="70" x2="409" y2="70" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="292" cy="70" r="3" fill="#64748b" />
+      <circle cx="421" cy="70" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="421" y="74" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>6</text>
+
+      {/* ── Callout 7 — Helper text (below) ────────────────────────────────── */}
+      <line x1="100" y1="105" x2="100" y2="119" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="100" cy="104" r="3" fill="#64748b" />
+      <circle cx="100" cy="122" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="100" y="126" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>7</text>
+
+    </svg>
+  </div>
+
+  {/* Spec list */}
+  <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden' }}>
+    {[
+      {
+        n: '1',
+        name: 'Leading icon',
+        specs: [
+          '16 × 16 px inline SVG · defaults to a search / magnifier shape',
+          'Colour follows interaction state: #777777 default · #354d97 focused · #1a1a1a hover · #b3b3b3 disabled',
+          'Hidden via showLeadingIcon=false; replaceable via the leadingIcon prop',
+        ],
+      },
+      {
+        n: '2',
+        name: 'Stacked label',
+        specs: [
+          'Poppins Regular 12 px / 1.67 lh · always visible above the value row',
+          'Colour: #777777 default · #354d97 focused · #ef4444 destructive-focused · #b3b3b3 disabled',
+          'Bound to the native <input> via htmlFor / useId() for robust screen-reader association',
+        ],
+      },
+      {
+        n: '3',
+        name: 'Input value / placeholder',
+        specs: [
+          'Native <input type="text"> — Large: 16 px / Small: 14 px · Poppins Regular / lh 1.5',
+          'Text colour: #333333 default · #1a1a1a hover · #777777 read-only · #b3b3b3 disabled',
+          'Caret colour: #354d97 normal-focused · #ef4444 destructive-focused · transparent when disabled',
+        ],
+      },
+      {
+        n: '4',
+        name: 'Trailing icon',
+        specs: [
+          '16 × 16 px inline SVG · defaults to a paper-plane / send shape',
+          'Shares the same state-driven colour logic as the leading icon',
+          'Hidden via showTrailingIcon=false; replaceable via the trailingIcon prop',
+        ],
+      },
+      {
+        n: '5',
+        name: 'Prefix',
+        specs: [
+          'Poppins Regular · same size as body text (Large 16 px / Small 14 px) · lh 1.5',
+          'Rendered before the native input in a flex row · colour always matches the input text colour',
+          'Shown via showPrefix=true · content set via the prefix prop (e.g. "$", "https://")',
+        ],
+      },
+      {
+        n: '6',
+        name: 'Suffix',
+        specs: [
+          'Poppins Regular · same size as body text · lh 1.5 · pushed to the input row right edge',
+          'Rendered after the native input · colour matches the input text colour',
+          'Shown via showSuffix=true · content set via the suffix prop (e.g. "kg", ".00", "%")',
+        ],
+      },
+      {
+        n: '7',
+        name: 'Helper text row',
+        specs: [
+          'Poppins Regular 12 px / 1.67 lh · #777777 neutral · #ef4444 bold destructive',
+          'Icon: 16 × 16 px info-circle (neutral) · warning-triangle (destructive)',
+          'Destructive row has role="alert" aria-live="polite" for immediate screen-reader announcement',
+        ],
+      },
+    ].map(({ n, name, specs }) => (
+      <div key={n} style={{ display: 'flex', gap: 14, padding: '12px 16px', borderBottom: '1px solid #e5e7eb' }}>
+        <span style={{ flexShrink: 0, width: 22, height: 22, borderRadius: '50%', backgroundColor: 'white', border: '1.5px solid #94a3b8', color: '#334155', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 1, fontFamily: "'Roboto', sans-serif" }}>{n}</span>
+        <div>
+          <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 2 }}>{name}</p>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            {specs.map((s, i) => (
+              <li key={i} style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5 }}>— {s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── Accessibility Guidelines ────────────────────────────────────────────────── */}
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>Accessibility Guidelines</h2>
+  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+    {[
+      {
+        icon: '🔊',
+        title: 'Label association',
+        body: 'Each instance calls React\'s useId() to generate a stable uid. The native <input> carries id={uid} and the visible label carries htmlFor={uid}, creating a 1:1 association that screen readers (VoiceOver, NVDA, JAWS) announce as "[label] edit text" on focus.',
+        badge: 'WCAG 1.3.1',
+      },
+      {
+        icon: '⚠️',
+        title: 'Error announcement',
+        body: 'When destructive=true, the helper text row gains role="alert" and aria-live="polite", so assistive technology re-announces the message immediately when it changes — e.g. after a failed form submission — without requiring the user to re-focus the field.',
+        badge: 'WCAG 4.1.3',
+      },
+      {
+        icon: '🎨',
+        title: 'Colour independence',
+        body: 'Error state is never communicated by colour alone: the border changes AND a warning-triangle icon appears AND the helper text switches to bold weight. Hover state is reinforced by the grey background fill (not just a colour shift).',
+        badge: 'WCAG 1.4.1',
+      },
+      {
+        icon: '🔲',
+        title: 'Focus visibility',
+        body: 'On native focus, the input field\'s border transitions to the brand blue (#354d97) — a 2 px solid ring. The outline property is suppressed on the native input to avoid double-rings, in favour of the custom border-based focus indicator which meets the 3:1 minimum contrast ratio.',
+        badge: 'WCAG 2.4.7',
+      },
+      {
+        icon: '📐',
+        title: 'Colour contrast',
+        body: '#354d97 blue on white exceeds 4.5:1. #ef4444 red on white: 3.9:1 (meets AA for large-text UI elements at 3:1). Label (#777777) on white: 4.5:1. Disabled (#b3b3b3 on #ebebeb): intentionally low-contrast to communicate unavailability — labelled disabled in the DOM.',
+        badge: 'WCAG 1.4.3 AA',
+      },
+      {
+        icon: '⌨️',
+        title: 'Keyboard & read-only',
+        body: 'Disabled fields carry the disabled HTML attribute, removing them from the tab order entirely. Read-only fields carry readonly, keeping them focusable so keyboard users can Tab into them and copy their content — distinguishing them from decorative display text.',
+        badge: 'WCAG 2.1.1',
+      },
+    ].map(({ icon, title, body, badge }) => (
+      <div key={title} style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, display: 'flex', gap: 12 }}>
+        <span style={{ fontSize: 20, flexShrink: 0, marginTop: 1 }}>{icon}</span>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
+            <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", margin: 0 }}>{title}</p>
+            <span style={{ fontSize: 10, fontWeight: 700, color: '#075985', backgroundColor: '#e0f2fe', padding: '1px 6px', borderRadius: 4, fontFamily: "'Roboto', sans-serif" }}>{badge}</span>
+          </div>
+          <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.6, margin: 0 }}>{body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+</Unstyled>

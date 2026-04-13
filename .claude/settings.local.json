@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(printf \"y\\\\n\")",
+      "Bash(npx create-vite@latest . --template react-ts)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(python3 -m json.tool)",
+      "Bash(cp -r \"/Users/solakidis/Documents/Sol DS Storybook/.claude/skills/storybook-story\" /tmp/storybook-story)",
+      "Read(//tmp/**)",
+      "Bash(python -m scripts.package_skill /tmp/storybook-story)",
+      "Bash(python3 -m scripts.package_skill /tmp/storybook-story)",
+      "Read(//usr/local/bin/**)",
+      "Read(//opt/homebrew/bin/**)",
+      "Bash(pip3 install:*)"
+    ]
+  }
+}

@@ -1,0 +1,306 @@
+import { Meta, Canvas, Controls, Unstyled } from '@storybook/blocks'
+import * as CheckboxOptionStories from './CheckboxOption.stories'
+import { CheckboxOption } from './CheckboxOption'
+
+<Meta of={CheckboxOptionStories} />
+
+<Unstyled>
+
+<div style={{ borderBottom: '1px solid #e5e7eb', paddingBottom: 24, marginBottom: 32 }}>
+  <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#9ca3af', fontFamily: "'Roboto', sans-serif" }}>Component</span>
+  <h1 style={{ fontSize: 32, fontWeight: 700, lineHeight: 1.2, color: '#111827', fontFamily: "'Poppins', sans-serif", margin: '8px 0' }}>CheckboxOption</h1>
+  <p style={{ fontSize: 16, color: '#6b7280', lineHeight: 1.6, maxWidth: 640, fontFamily: "'Poppins', sans-serif", margin: 0 }}>
+    A styled checkbox control with an accessible label, supporting checked, indeterminate, destructive, disabled, and read-only states. Use it anywhere a user needs to toggle a single option on or off within a list or form.
+  </p>
+</div>
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 4 }}>Playground</h2>
+  <p style={{ fontSize: 14, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>
+    Use the controls below to explore every prop. Changes update the preview in real time.
+  </p>
+</div>
+
+</Unstyled>
+
+<Canvas of={CheckboxOptionStories.Default} sourceState="hidden" />
+<Controls of={CheckboxOptionStories.Default} />
+
+<Unstyled>
+
+{/* ── Overview ────────────────────────────────────────────────────────────── */}
+
+<div style={{ marginTop: 48, marginBottom: 32 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>Overview</h2>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+    {[
+      { label: 'Selection states', value: 'Unselected · Selected · Indeterminate' },
+      { label: 'Modifiers', value: 'Default · Destructive · Disabled · Read-only' },
+      { label: 'Interaction states', value: 'Standard · Hovered · Pressed · Focused' },
+      { label: 'Touch target', value: 'min-height 44 px (WCAG 2.5.5 AAA)' },
+      { label: 'Focus ring', value: '28 × 28 px · 2 px solid · radius 8 px' },
+      { label: 'Accessible markup', value: 'Hidden native input + aria-checked="mixed"' },
+    ].map(({ label, value }) => (
+      <div key={label} style={{ backgroundColor: '#f9fafb', borderRadius: 8, padding: 16, border: '1px solid #e5e7eb' }}>
+        <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#9ca3af', fontFamily: "'Roboto', sans-serif", marginBottom: 4 }}>{label}</p>
+        <p style={{ fontSize: 13, color: '#374151', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>{value}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── When to Use ─────────────────────────────────────────────────────────── */}
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>When to Use</h2>
+  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+
+    {/* Left — selection state guide */}
+    <div style={{ backgroundColor: '#f9fafb', borderRadius: 8, padding: 20, border: '1px solid #e5e7eb' }}>
+      <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 12 }}>Selection state guide</p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {[
+          { bg: '#354d97', text: '#ffffff', label: 'Selected', desc: 'The option is active. The checkbox fills with the brand colour and shows a checkmark.' },
+          { bg: '#f3f4f6', text: '#374151', label: 'Unselected', desc: 'The option is inactive. A subtle border marks the empty checkbox.' },
+          { bg: '#354d97', text: '#ffffff', label: 'Indeterminate', desc: 'A parent checkbox whose children are partially checked. Shows a dash icon.' },
+          { bg: '#ef4444', text: '#ffffff', label: 'Destructive', desc: 'Use the red palette when the action has irreversible or high-risk consequences.' },
+        ].map(({ bg, text, label, desc }) => (
+          <div key={label} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+            <span style={{ backgroundColor: bg, color: text, fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4, fontFamily: "'Roboto', sans-serif", whiteSpace: 'nowrap', flexShrink: 0 }}>{label}</span>
+            <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Right — modifier context guide */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 6 }}>Disabled</p>
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>Use when an option is temporarily unavailable. Apply muted grey styling and prevent interaction without removing the option from the layout — preserving spatial context for the user.</p>
+      </div>
+      <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 6 }}>Read-only</p>
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>Use in confirmation screens or summary views where the user should see — but not change — a value. A muted checked state communicates the current value without implying editability.</p>
+      </div>
+      <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 6 }}>In a group</p>
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5, margin: 0 }}>Wrap multiple CheckboxOptions in a <code style={{ fontSize: 11 }}>&lt;fieldset&gt;</code> with a <code style={{ fontSize: 11 }}>&lt;legend&gt;</code> so screen readers announce the group name before each individual label.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{/* ── Do's and Don'ts ──────────────────────────────────────────────────────── */}
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 24 }}>Do's and Don'ts</h2>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+
+    {/* Pair 1 — label text */}
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#166534', fontFamily: "'Poppins', sans-serif" }}>Do — use short, action-oriented labels</span>
+        </div>
+        <CheckboxOption label="Send email notifications" selected />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>
+          Concise labels help users scan a list quickly. Start with a verb or noun that clearly describes what the option enables.
+        </p>
+      </div>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#991b1b', fontFamily: "'Poppins', sans-serif" }}>Don't — write vague or ambiguous labels</span>
+        </div>
+        <CheckboxOption label="Option enabled for the thing mentioned above in the section" selected />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>
+          Long or unclear labels slow users down and increase errors. Avoid referencing other UI elements in the label text.
+        </p>
+      </div>
+    </div>
+
+    {/* Pair 2 — destructive usage */}
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#166534', fontFamily: "'Poppins', sans-serif" }}>Do — use destructive only for risky actions</span>
+        </div>
+        <CheckboxOption label="Permanently delete all data" destructive selected />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>
+          Reserve the red destructive palette for options with irreversible consequences — deletion, account closure, data erasure.
+        </p>
+      </div>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#991b1b', fontFamily: "'Poppins', sans-serif" }}>Don't — overuse destructive for ordinary options</span>
+        </div>
+        <CheckboxOption label="Show dashboard on login" destructive selected />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>
+          Using the red palette for benign options creates unnecessary alarm and dilutes the signal for genuinely destructive actions.
+        </p>
+      </div>
+    </div>
+
+    {/* Pair 3 — disabled vs read-only */}
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#166534', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✓</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#166534', fontFamily: "'Poppins', sans-serif" }}>Do — use read-only to display locked values</span>
+        </div>
+        <CheckboxOption label="Agreed to terms of service" readOnly selected />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>
+          Read-only makes the current value visible without implying it can be changed. Ideal for confirmation summaries and audit views.
+        </p>
+      </div>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', backgroundColor: '#991b1b', color: 'white', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Roboto', sans-serif", flexShrink: 0 }}>✕</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#991b1b', fontFamily: "'Poppins', sans-serif" }}>Don't — confuse disabled with read-only</span>
+        </div>
+        <CheckboxOption label="Agreed to terms of service" disabled selected />
+        <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", marginTop: 8, lineHeight: 1.5 }}>
+          Disabled implies the feature is unavailable. Using it to show a locked value can mislead users into thinking they might enable the option later.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{/* ── Anatomy ──────────────────────────────────────────────────────────────── */}
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>Anatomy</h2>
+
+  <div style={{ backgroundColor: '#f8fafc', borderRadius: 12, padding: 32, marginBottom: 24, display: 'flex', justifyContent: 'center' }}>
+    <svg viewBox="0 0 420 100" xmlns="http://www.w3.org/2000/svg"
+         style={{ width: '100%', maxWidth: 420, display: 'block', overflow: 'visible' }}>
+
+      {/* Real component via foreignObject */}
+      <foreignObject x={30} y={28} width={220} height={44}>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <CheckboxOption selected label="Checkbox label" state="Focused" />
+        </div>
+      </foreignObject>
+
+      {/* Callout 1 — visual box (above, left-aligned with box centre x≈40) */}
+      <line x1="40" y1="26" x2="40" y2="14" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="40" cy="27" r="3" fill="#64748b" />
+      <circle cx="40" cy="11" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="40" y="15" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>1</text>
+
+      {/* Callout 2 — check icon (above, x≈40, same col — offset right so circles don't overlap) */}
+      {/* Actually put it above at x=40+2, but let's offset to x=80 since the icon is inside the box */}
+      {/* The box is at x=30+8=38, so icon centre ≈ 38+10 = 48 px from foreignObject left. Actual absolute x = 30+8+10=48 */}
+      {/* We already used x=40 for the box itself — let's place check icon callout BELOW */}
+      <line x1="48" y1="73" x2="48" y2="85" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="48" cy="72" r="3" fill="#64748b" />
+      <circle cx="48" cy="88" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="48" y="92" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>2</text>
+
+      {/* Callout 3 — focus ring (above, x=40, offset to x=20 to avoid overlap with 1) */}
+      {/* Focus ring extends from ~x=34 to x=62 (28px) at y=28. Place circle above at x=20, inside ring */}
+      <line x1="28" y1="26" x2="18" y2="14" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="29" cy="27" r="3" fill="#64748b" />
+      {/* place callout at different position — let's use below-left instead */}
+      <line x1="29" y1="73" x2="14" y2="87" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="29" cy="72" r="3" fill="#64748b" />
+      <circle cx="11" cy="90" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="11" y="94" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>3</text>
+
+      {/* Callout 4 — label text (above, x≈150 — midpoint of label "Checkbox label") */}
+      {/* label starts at roughly x=30+8+20+8=66, ~100px wide, centre ≈ 120 */}
+      <line x1="150" y1="26" x2="150" y2="14" stroke="#94a3b8" strokeWidth="1" />
+      <circle cx="150" cy="27" r="3" fill="#64748b" />
+      <circle cx="150" cy="11" r="11" fill="white" stroke="#94a3b8" strokeWidth="1.5" />
+      <text x="150" y="15" textAnchor="middle" style={{ fontSize: '10px', fontWeight: 'bold', fill: '#334155', fontFamily: 'Roboto, sans-serif' }}>4</text>
+
+    </svg>
+  </div>
+
+  {/* Spec list */}
+  <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden' }}>
+    {[
+      { n: '1', name: 'Checkbox box', specs: ['20 × 20 px · border-radius 4 px', 'Background fills with brand blue (#354d97) when selected', 'Border: 1 px solid #cccccc when unselected'] },
+      { n: '2', name: 'Check / dash icon', specs: ['16 × 16 px inline SVG', 'Checkmark shown when selected · Dash shown when indeterminate', 'Colour: #ffffff (normal) · #cccccc (disabled / read-only)'] },
+      { n: '3', name: 'Focus ring', specs: ['28 × 28 px · 2 px solid #354d97 · border-radius 8 px', 'Offset −4 px when filled, −5 px when empty', 'Visible only in the Focused state'] },
+      { n: '4', name: 'Label', specs: ["Font: Poppins 400 · 16 px / 1.5 lh · colour #333333", 'Disabled label colour: #b3b3b3', 'Wraps the entire row via <label> + htmlFor for AAA touch target'] },
+    ].map(({ n, name, specs }) => (
+      <div key={n} style={{ display: 'flex', gap: 14, padding: '12px 16px', borderBottom: '1px solid #e5e7eb' }}>
+        <span style={{ flexShrink: 0, width: 22, height: 22, borderRadius: '50%', backgroundColor: 'white', border: '1.5px solid #94a3b8', color: '#334155', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 1, fontFamily: "'Roboto', sans-serif" }}>{n}</span>
+        <div>
+          <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 2 }}>{name}</p>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            {specs.map((s, i) => (
+              <li key={i} style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.5 }}>— {s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* ── Accessibility Guidelines ─────────────────────────────────────────────── */}
+
+<div style={{ marginBottom: 48 }}>
+  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", marginBottom: 16 }}>Accessibility Guidelines</h2>
+  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+    {[
+      {
+        icon: '🔊',
+        title: 'Screen reader announcement',
+        body: 'A hidden native <input type="checkbox"> is always rendered in the DOM. Its aria-checked value is set to "mixed" for the indeterminate state, ensuring VoiceOver and NVDA announce it correctly. The visible custom box is aria-hidden.',
+        badge: 'WCAG 4.1.3',
+      },
+      {
+        icon: '🎯',
+        title: 'Touch target size',
+        body: 'The outer <label> element has min-height: 44 px, making the entire row (checkbox + text) a single large tap target. This exceeds the WCAG 2.5.5 AAA requirement of 44 × 44 px minimum.',
+        badge: 'WCAG 2.5.5 AAA',
+      },
+      {
+        icon: '🎨',
+        title: 'Colour independence',
+        body: 'Checked state is communicated by both fill colour and a visible checkmark icon — never by colour alone. The indeterminate state uses a dash icon. Disabled state uses grey with a muted label to reinforce unavailability.',
+        badge: 'WCAG 1.4.1',
+      },
+      {
+        icon: '🔲',
+        title: 'Focus management',
+        body: 'Keyboard focus lands on the hidden native input, which receives a custom 28 × 28 px focus ring (2 px solid #354d97, radius 8 px) rendered beside the visual box. The jsState tracks focus/blur to keep the ring visible during keyboard navigation.',
+        badge: 'WCAG 2.4.7',
+      },
+      {
+        icon: '📐',
+        title: 'Colour contrast',
+        body: 'Brand blue (#354d97) on white exceeds 4.5:1 for the focus ring. White checkmark on #354d97 box exceeds 4.5:1. Destructive red (#ef4444) on white border meets 3:1 minimum for non-text UI. Disabled grey (#b3b3b3) is intentionally low-contrast to communicate unavailability.',
+        badge: 'WCAG 1.4.3 AA',
+      },
+      {
+        icon: '🏷️',
+        title: 'Label association',
+        body: 'Each checkbox uses React\'s useId() to generate a stable uid. The hidden input carries id={uid} and the outer label carries htmlFor={uid}, creating a robust 1:1 association that works with all assistive technology even when multiple checkboxes appear on the same page.',
+        badge: 'WCAG 4.1.2',
+      },
+    ].map(({ icon, title, body, badge }) => (
+      <div key={title} style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, display: 'flex', gap: 12 }}>
+        <span style={{ fontSize: 20, flexShrink: 0, marginTop: 1 }}>{icon}</span>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
+            <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', fontFamily: "'Poppins', sans-serif", margin: 0 }}>{title}</p>
+            <span style={{ fontSize: 10, fontWeight: 700, color: '#075985', backgroundColor: '#e0f2fe', padding: '1px 6px', borderRadius: 4, fontFamily: "'Roboto', sans-serif" }}>{badge}</span>
+          </div>
+          <p style={{ fontSize: 12, color: '#6b7280', fontFamily: "'Poppins', sans-serif", lineHeight: 1.6, margin: 0 }}>{body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+</Unstyled>
